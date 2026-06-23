@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>习概复习资料导航</title>
+<style>
+/* === ExamPass Navigation Styles === */
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --radius: 8px;
+  --test-color: #16a34a;
+  --test-hover: #15803d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 13pt; line-height: 1.75; color: var(--ink);
+  max-width: 980px; margin: auto; padding: 28px 20px 60px;
+  background: var(--paper);
+}
+
+/* ── Header ── */
+h1 {
+  font-size: 1.6em; text-align: center;
+  border-bottom: 2px solid var(--divider);
+  padding-bottom: 12px; margin-bottom: 6px;
+}
+.subtitle {
+  text-align: center; color: var(--ink-light); font-size: 0.95em;
+  margin-bottom: 24px;
+}
+
+/* ── Quick Bar ── */
+.quick-bar {
+  display: flex; justify-content: center; gap: 12px;
+  margin-bottom: 28px; flex-wrap: wrap;
+}
+.quick-bar a {
+  display: inline-block; padding: 8px 22px;
+  border-radius: var(--radius); font-weight: 600;
+  text-decoration: none; font-size: 0.95em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-all-guide { background: var(--accent); color: #fff; }
+.btn-all-guide:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-all-test { background: var(--test-color); color: #fff; }
+.btn-all-test:hover { background: var(--test-hover); transform: translateY(-1px); }
+
+/* ── Chapter Grid ── */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.chapter-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 16px 18px 14px;
+  display: flex; flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.chapter-card:hover {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+
+.chapter-name {
+  font-size: 1.05em; font-weight: 700;
+  margin-bottom: 10px; color: var(--ink);
+}
+.chapter-name .cn { font-size: 0.85em; color: var(--ink-light); font-weight: 400; margin-left: 4px; }
+
+.card-actions {
+  display: flex; gap: 8px; margin-top: auto;
+}
+.card-actions a {
+  flex: 1; text-align: center; padding: 7px 0;
+  border-radius: 6px; font-size: 0.88em; font-weight: 600;
+  text-decoration: none; transition: background 0.2s;
+}
+.btn-guide { background: var(--accent-light); color: var(--accent); }
+.btn-guide:hover { background: #c7d9f7; }
+.btn-test { background: #dcfce7; color: var(--test-color); }
+.btn-test:hover { background: #bbf7d0; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center; margin-top: 32px;
+  color: #999; font-size: 0.82em;
+}
+.footer a { color: var(--accent); }
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<h1>&#x1F4DA; 习概复习资料导航</h1>
+<p class="subtitle">导论 + 第1~17章 &middot; 共18个章节 &middot; 选择章节进入复习或测试</p>
+
+<div class="quick-bar no-print">
+  <a class="btn-all-guide" href="习概知识清单.html" target="_blank">&#x1F4D6; 全部知识清单</a>
+  <a class="btn-all-test" href="习概章节测试_全部.html" target="_blank">&#x1F4DD; 全部章节综合测试</a>
+</div>
+
+<div class="chapter-grid" id="grid"></div>
+
+<div class="footer">
+  <p>知识点来源于 <a href="习概知识清单.html" target="_blank">习概知识清单</a> &middot; 测试来源于各章节测试文件</p>
+</div>
+
+<script>
+var chapters = [
+  { id: "导论",       cn: "",           anchor: "s60251127", test: "习概章节测试_导论.html" },
+  { id: "第一章",     cn: "新时代坚持和发展中国特色社会主义",          anchor: "s60074123", test: "习概章节测试_第一章.html" },
+  { id: "第二章",     cn: "以中国式现代化全面推进中华民族伟大复兴",    anchor: "s18985153", test: "习概章节测试_第二章.html" },
+  { id: "第三章",     cn: "坚持党的全面领导",                          anchor: "s80461942", test: "习概章节测试_第三章.html" },
+  { id: "第四章",     cn: "坚持以人民为中心",                          anchor: "s36658734", test: "习概章节测试_第四章.html" },
+  { id: "第五章",     cn: "全面深化改革开放",                          anchor: "s83496629", test: "习概章节测试_第五章.html" },
+  { id: "第六章",     cn: "推动高质量发展",                            anchor: "s32165189", test: "习概章节测试_第六章.html" },
+  { id: "第七章",     cn: "教育、科技、人才战略",                      anchor: "s68617191", test: "习概章节测试_第七章.html" },
+  { id: "第八章",     cn: "发展全过程人民民主",                        anchor: "s25528178", test: "习概章节测试_第八章.html" },
+  { id: "第九章",     cn: "全面依法治国",                              anchor: "s81092239", test: "习概章节测试_第九章.html" },
+  { id: "第十章",     cn: "建设社会主义文化强国",                      anchor: "s91033902", test: "习概章节测试_第十章.html" },
+  { id: "第十一章",   cn: "以保障和改善民生为重点加强社会建设",        anchor: "s40814319", test: "习概章节测试_第十一章.html" },
+  { id: "第十二章",   cn: "建设社会主义生态文明",                      anchor: "s51663970", test: "习概章节测试_第十二章.html" },
+  { id: "第十三章",   cn: "全面贯彻落实总体国家安全观",                anchor: "s13738636", test: "习概章节测试_第十三章.html" },
+  { id: "第十四章",   cn: "建设巩固国防和强大人民军队",                anchor: "s65205611", test: "习概章节测试_第十四章.html" },
+  { id: "第十五章",   cn: "坚持'一国两制'和推进祖国完全统一",         anchor: "s39369916", test: "习概章节测试_第十五章.html" },
+  { id: "第十六章",   cn: "中国特色大国外交和推动构建人类命运共同体",  anchor: "s37755017", test: "习概章节测试_第十六章.html" },
+  { id: "第十七章",   cn: "全面从严治党",                              anchor: "s89902929", test: "习概章节测试_第十七章.html" }
+];
+
+var grid = document.getElementById("grid");
+var html = "";
+for (var i = 0; i < chapters.length; i++) {
+  var ch = chapters[i];
+  html += '<div class="chapter-card">';
+  html += '<div class="chapter-name">' + ch.id;
+  if (ch.cn) html += '<span class="cn">' + ch.cn + '</span>';
+  html += '</div>';
+  html += '<div class="card-actions">';
+  html += '<a class="btn-guide" href="习概知识清单.html#' + ch.anchor + '" target="_blank">&#x1F4D6; 知识清单</a>';
+  html += '<a class="btn-test" href="' + ch.test + '" target="_blank">&#x1F4DD; 章节测试</a>';
+  html += '</div>';
+  html += '</div>';
+}
+grid.innerHTML = html;
+</script>
+
+</body>
+</html>

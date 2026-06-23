@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>习概全部章节测试</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* === Interactive Test Styles === */
+
+/* ── Score box ── */
+#score-box {
+  display: none; background: var(--paper-dark); color: var(--ink);
+  padding: 16px 20px; border-radius: var(--radius); margin: 14px 0;
+  text-align: center; border: 1px solid var(--card-border);
+}
+#score-box .score-num { font-size: 2.2em; font-weight: 700; }
+#score-box .score-label { font-size: 0.85em; color: var(--ink-light); }
+
+/* ── Question card ── */
+.q-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 12px 14px; margin: 10px 0;
+  transition: all 0.15s;
+}
+.q-card.correct { border-left: 3px solid var(--correct); background: #f7fdf4; }
+.q-card.wrong   { border-left: 3px solid var(--wrong); background: #fef9f9; }
+
+.q-num  { font-weight: 700; font-size: 0.98em; margin-bottom: 4px; }
+.q-text { margin-bottom: 8px; font-size: 0.98em; }
+
+/* ── Options (compact) ── */
+.option {
+  display: block; padding: 4px 10px; margin: 3px 0;
+  border: 1px solid var(--card-border); border-radius: 4px;
+  cursor: pointer; transition: all 0.12s; font-size: 0.93em;
+  background: #fefcf5;
+}
+.option:hover            { background: #f0ede0; }
+.option input            { margin-right: 6px; }
+.option.selected         { border-color: var(--accent); background: #eff6ff; }
+.option.correct-answer   { border-color: var(--correct); background: var(--correct-bg); }
+.option.wrong-answer     { border-color: var(--wrong); background: var(--wrong-bg); }
+
+/* ── Textareas (compact) ── */
+.q-textarea {
+  width: 100%; min-height: 56px; border: 1px solid var(--card-border);
+  border-radius: 4px; padding: 6px 10px; font-family: inherit;
+  font-size: 0.93em; background: #fefcf5; resize: vertical;
+}
+.q-textarea:focus { outline: none; border-color: var(--accent); }
+.q-code {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.88em; line-height: 1.5; background: #1e1e2e; color: #e0e0e0;
+  tab-size: 4; white-space: pre;
+}
+.q-code:focus { border-color: var(--accent); }
+
+/* ── Partial-credit badge ── */
+.badge-partial { background: #fef3c7; color: #92400e; }
+.q-card.partial { border-color: #f59e0b; }
+
+/* ── Result after grading ── */
+.result {
+  display: none; margin-top: 8px; padding: 8px 12px;
+  background: #fefcf5; border: 1px solid var(--card-border);
+  border-radius: 4px; font-size: 0.9em; line-height: 1.6;
+}
+.result .badge {
+  display: inline-block; padding: 1px 9px; border-radius: 3px;
+  font-weight: 700; font-size: 0.82em; margin-right: 6px;
+}
+.badge-ok  { background: var(--correct-bg); color: #166534; }
+.badge-no  { background: var(--wrong-bg); color: #991b1b; }
+.badge-ref { background: #dbeafe; color: #1e40af; }
+
+.result .explanation { margin-top: 4px; color: var(--ink); }
+.result .pitfall { color: #b45309; margin-top: 3px; font-size: 0.9em; }
+
+/* ── Grading button ── */
+.grading-bar { text-align: center; margin: 20px 0; }
+.grading-bar button {
+  font-size: 1em; padding: 8px 32px; background: var(--accent);
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600; letter-spacing: 0.3px;
+}
+.grading-bar button:hover     { background: var(--accent-hover); }
+.grading-bar button:disabled  { background: #bbb; cursor: not-allowed; }
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>习概全部章节测试</h1>
+<h2 style="text-align:center">章节测试</h2>
+<p style="text-align:center;color:var(--ink-light);font-size:0.95em">综合练习</p>
+
+<div id="score-box"><div class="score-num" id="score-num">0</div><div class="score-label">总分</div></div>
+<div id="questions-container"></div>
+<div class="grading-bar no-print"><button onclick="gradeAll()" id="grade-btn">提交批改</button></div>
+
+<script>
+var Q = [{"type": "choice", "points": 0, "question": "===== 导论 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "在习近平新时代中国特色社会主义思想指导下，中国共产党领导全国各族人民，统揽伟大斗争、伟大工程、伟大事业、伟大梦想，推动中国特色社会主义进入了新时代，实现了第一个百年奋斗目标，开启了实现第二个百年奋斗目标新征程。这体现了习近平新时代中国特色社会主义思想的什么地位？", "options": ["理论指导地位", "行动纲领地位", "指导思想地位", "根本遵循地位"], "answer": 0, "explanation": "习近平新时代中国特色社会主义思想是党和国家必须长期坚持的指导思想。"}, {"type": "choice", "points": 2, "question": "当今世界正处于百年未有之大变局，和平与发展仍然是时代主题，世界多极化、经济全球化、社会信息化、文化多样化深入发展，全球治理体系和国际秩序变革加速推进，各国相互联系和依存日益加深。这反映了习近平新时代中国特色社会主义思想创立的什么背景？", "options": ["中国式现代化全面推进", "世界百年未有之大变局加速演进", "科学社会主义焕发新生机", "党的自我革命开辟新境界"], "answer": 1, "explanation": "世界百年未有之大变局加速演进是习近平新时代中国特色社会主义思想创立的重要时代背景之一。"}, {"type": "choice", "points": 2, "question": "习近平新时代中国特色社会主义思想的主体内容中，体现这一思想的主要特点和基本精神，构成这一思想体系的四梁八柱，发挥着统摄作用的是？", "options": ["'十四个坚持'", "'十个明确'", "'十三个方面成就'", "'六个必须坚持'"], "answer": 1, "explanation": "'十个明确'是支撑习近平新时代中国特色社会主义思想理论大厦的主体部分。"}, {"type": "choice", "points": 2, "question": "习近平新时代中国特色社会主义思想是中国特色社会主义事业的根本指导思想，其总体布局是？", "options": ["经济建设、政治建设、文化建设、社会建设、生态文明建设五位一体", "全面建设社会主义现代化国家、全面深化改革、全面依法治国、全面从严治党", "创新、协调、绿色、开放、共享", "稳增长、促改革、调结构、惠民生、防风险"], "answer": 0, "explanation": "五位一体总体布局即经济建设、政治建设、文化建设、社会建设、生态文明建设。"}, {"type": "choice", "points": 2, "question": "习近平新时代中国特色社会主义思想坚持和发展中国特色社会主义，其根本立场是？", "options": ["坚持以人民为中心", "坚持全面深化改革", "坚持社会主义道路", "坚持党的领导"], "answer": 0, "explanation": "坚持以人民为中心是习近平新时代中国特色社会主义思想的根本立场。"}, {"type": "choice", "points": 2, "question": "党的十八大以来，党中央团结带领全党全国各族人民，深刻回答了重大时代课题，形成了习近平新时代中国特色社会主义思想。关于习近平新时代中国特色社会主义思想，下列表述正确的是？", "options": ["其根本立场是以经济建设为中心", "其核心要义是坚持和发展中国特色社会主义", "其总任务是实现共同富裕", "其本质是科学社会主义"], "answer": 1, "explanation": "坚持和发展中国特色社会主义是习近平新时代中国特色社会主义思想的核心要义。"}, {"type": "choice", "points": 2, "question": "习近平总书记指出我们要善于从历史看未来、透过现象看本质，把握好全局和局部、当前和长远、宏观和微观、主要矛盾和次要矛盾、特殊和一般的关系，不断提高战略思维、历史思维、辩证思维、系统思维、创新思维、法治思维、底线思维能力。这体现了？", "options": ["坚持系统观念", "坚持问题导向", "坚持守正创新", "坚持自信自立"], "answer": 0, "explanation": "坚持系统观念是习近平新时代中国特色社会主义思想的世界观和方法论之一。"}, {"type": "choice", "points": 2, "question": "下列关于习近平新时代中国特色社会主义思想表述错误的是？", "options": ["中国特色社会主义最本质的特征是中国共产党领导", "全面深化改革总目标是实现社会主义现代化和中华民族伟大复兴", "新时代我国社会主要矛盾是人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾", "中国特色社会主义制度的最大优势是中国共产党领导"], "answer": 1, "explanation": "全面深化改革总目标是完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。"}, {"type": "choice", "points": 2, "question": "习近平新时代中国特色社会主义思想是对马克思列宁主义、毛泽东思想、邓小平理论、'三个代表'重要思想、科学发展观的继承和发展，是马克思主义中国化最新成果。这说明了什么？", "options": ["它是全新的理论体系", "它是马克思主义中国化时代化新的飞跃", "它完全超越了前人", "它只适用于新时代"], "answer": 1, "explanation": "习近平新时代中国特色社会主义思想实现了马克思主义中国化时代化新的飞跃。"}, {"type": "choice", "points": 2, "question": "习近平总书记在为《复兴文库》所作序言中指出'修史立典，存史启智，以文化人，这是中华民族延续几千年的一个传统'。编纂出版《复兴文库》大型历史文献丛书，就是要？", "options": ["推动文化产业发展", "通过对近代以来重要思想文献的选编，述录先人的开拓，启迪来者的奋斗", "丰富人民群众文化生活", "推动中华文化走向世界"], "answer": 1, "explanation": "编纂《复兴文库》旨在述录先人开拓、启迪来者奋斗。"}, {"type": "choice", "points": 2, "question": "将习近平新时代中国特色社会主义思想确立为党必须长期坚持的指导思想并庄严地写入党章的会议是？", "options": ["党的十九大", "党的十九届六中全会", "党的十九届五中全会", "党的二十大"], "answer": 0, "explanation": "党的十九大将习近平新时代中国特色社会主义思想写入党章。"}, {"type": "choice", "points": 2, "question": "习近平总书记2020年1月8日在'不忘初心、牢记使命'主题教育总结大会上的讲话中引用了一句古语'天下之患，最不可为者，名为治平无事，而其实有不测之忧。坐观其变而不为之所，则恐至于不可救'。这句古训的精髓是？", "options": ["居安思危", "防微杜渐", "安而不忘危", "未雨绸缪"], "answer": 2, "explanation": "强调安而不忘危、存而不忘亡的忧患意识。"}, {"type": "multi", "points": 3, "question": "习近平新时代中国特色社会主义思想创立的时代背景包括？", "options": ["世界百年未有之大变局加速演进", "中华民族伟大复兴进入关键时期", "中国式现代化全面推进拓展", "人民当家作主的制度创立发展"], "answer": [0, 1, 2], "explanation": "时代背景包括世界百年未有之大变局、中华民族伟大复兴关键时期、中国式现代化全面推进、科学社会主义焕发新生机、党自我革命开辟新境界。"}, {"type": "multi", "points": 3, "question": "下列关于马克思主义中国化时代化的表述正确的有？", "options": ["马克思主义中国化时代化就是要坚持'两个结合'", "'两个结合'一是把马克思主义同中国具体实际相结合，二是同中华优秀传统文化相结合", "马克思主义中国化时代化产生了三大理论飞跃", "马克思主义中国化时代化已经完成"], "answer": [0, 1, 2], "explanation": "马克思主义中国化时代化是持续的过程，不能说完结。"}, {"type": "multi", "points": 3, "question": "习近平新时代中国特色社会主义思想的历史地位体现在？", "options": ["当代中国马克思主义、二十一世纪马克思主义", "中华文化和中国精神的时代精华", "马克思主义中国化时代化新的飞跃", "是对马克思主义的否定"], "answer": [0, 1, 2], "explanation": "三大历史地位：当代中国马克思主义、二十一世纪马克思主义；中华文化和中国精神的时代精华；马克思主义中国化时代化新的飞跃。"}, {"type": "multi", "points": 3, "question": "习近平新时代中国特色社会主义思想是'两个结合'的重大成果，'两个结合'是指？", "options": ["马克思主义基本原理同中国具体实际相结合", "马克思主义基本原理同中华优秀传统文化相结合", "社会主义同资本主义相结合", "计划经济同市场经济相结合"], "answer": [0, 1], "explanation": "两个结合：同中国具体实际相结合、同中华优秀传统文化相结合。"}, {"type": "multi", "points": 3, "question": "下列关于习近平新时代中国特色社会主义思想科学体系的表述，正确的有？", "options": ["'十个明确'是支撑理论大厦的主体部分", "'十四个坚持'是新时代坚持和发展中国特色社会主义的基本方略", "'十三个方面成就'是实践成果", "'六个必须坚持'是世界观和方法论"], "answer": [0, 1, 2, 3], "explanation": "四个组成部分均正确。"}, {"type": "multi", "points": 3, "question": "习近平新时代中国特色社会主义思想的世界观和方法论（'六个必须坚持'）包括？", "options": ["坚持人民至上、坚持自信自立", "坚持守正创新、坚持问题导向", "坚持系统观念、坚持胸怀天下", "坚持以经济建设为中心"], "answer": [0, 1, 2], "explanation": "六个必须坚持：人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。"}, {"type": "choice", "points": 0, "question": "===== 第一章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "党的十八大以来，我们面临的主要任务是？", "options": ["实现第一个百年奋斗目标，开启实现第二个百年奋斗目标新征程，朝着实现中华民族伟大复兴的宏伟目标继续前进", "坚持走中国特色社会主义道路", "全面建成小康社会", "实现社会主义现代化"], "answer": 0, "explanation": "党的十八大以来主要任务是实现第一个百年奋斗目标并开启第二个百年奋斗目标新征程。"}, {"type": "choice", "points": 2, "question": "新时代我国社会主要矛盾的变化，是在社会主义初级阶段中发生的变化，没有改变对我国社会主义所处历史阶段的判断。对此，下列表述错误的是？", "options": ["我国仍处于并将长期处于社会主义初级阶段的基本国情没有变", "我国是世界最大发展中国家的国际地位没有变", "我国社会主义初级阶段的性质已发生根本改变", "社会主义初级阶段是一个长期历史过程"], "answer": 2, "explanation": "社会主要矛盾变化没有改变社会主义初级阶段的性质。"}, {"type": "choice", "points": 2, "question": "坚持党的基本理论，就是要？", "options": ["坚定马克思主义信仰；坚持马克思主义指导地位；坚持不懈用习近平新时代中国特色社会主义思想凝心铸魂；用党的基本理论指导实践、推动工作", "坚定马克思主义信仰；坚持马克思主义指导地位", "坚持不懈用习近平新时代中国特色社会主义思想凝心铸魂", "用党的基本理论指导实践"], "answer": 0, "explanation": "坚持党的基本理论包含以上全部内容。"}, {"type": "choice", "points": 2, "question": "作出中国特色社会主义进入新时代这个重大政治判断的会议是？", "options": ["党的十九大", "党的十九届六中全会", "党的二十大", "党的十八大"], "answer": 0, "explanation": "党的十九大作出了中国特色社会主义进入新时代的重大政治判断。"}, {"type": "choice", "points": 2, "question": "中国特色社会主义进入新时代，是？", "options": ["新兴市场国家和发展中国家发展态势发生新变化的反映", "我国社会主要矛盾发生新变化的反映；党的主要任务发生新变化的反映；我国和世界关系发生新变化的反映", "我国社会主要矛盾发生新变化的反映", "党的主要任务发生新变化的反映"], "answer": 1, "explanation": "中国特色社会主义进入新时代是四个方面新变化的综合反映。"}, {"type": "choice", "points": 2, "question": "经过长期发展，人民对美好生活的向往更加强烈、需求更加广泛。对此，下列说法错误的是？", "options": ["人民群众对美好生活的需要总体上已经从'有没有'转向'好不好'", "人民群众既需要物质文化生活方面的提升", "人民群众的需要已经完全得到满足", "人民群众需要多层次、多方面的需求"], "answer": 2, "explanation": "人民群众的需要尚未完全满足，仍在不断发展中。"}, {"type": "choice", "points": 2, "question": "中国特色社会主义进入新时代意味着？", "options": ["中华民族迎来了从站起来、富起来到强起来的伟大飞跃", "科学社会主义在21世纪的中国焕发新生机", "中国特色社会主义道路、理论、制度、文化不断发展", "以上都是"], "answer": 3, "explanation": "新时代的三重意义：民族复兴、科学社会主义、中国方案。"}, {"type": "choice", "points": 2, "question": "下列关于中国特色社会主义进入新时代的说法，不正确的是？", "options": ["这一论断科学把握了当代中国发展新的历史方位", "中国特色社会主义进入新时代意味着我国社会主要矛盾已经解决", "精辟概括了我国发展变革的阶段性特征", "是关系全局的历史性变化"], "answer": 1, "explanation": "新时代社会主要矛盾发生了变化但并未解决，还需要不断努力。"}, {"type": "choice", "points": 2, "question": "改革开放四十年来，中国共产党科学地回答了下列重大时代课题，按时间先后排序正确的是？①建设什么样的党、怎样建设党 ②什么是社会主义、怎样建设社会主义 ③新形势下实现什么样的发展、怎样发展 ④新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义", "options": ["①②③④", "②①③④", "①③②④", "②③①④"], "answer": 1, "explanation": "邓小平理论回答②，'三个代表'回答①，科学发展观回答③，习近平新时代中国特色社会主义思想回答④。"}, {"type": "choice", "points": 2, "question": "党的二十大报告指出，新时代十年来党和国家事业取得历史性成就、发生历史性变革。关于新时代十年取得的历史性成就，下列表述错误的是？", "options": ["建成了世界最大的高速铁路网", "国内生产总值、外汇储备稳居世界前列", "完成了祖国完全统一", "打赢了人类历史上规模最大的脱贫攻坚战"], "answer": 2, "explanation": "祖国完全统一尚未完成，仍在推进中。"}, {"type": "multi", "points": 3, "question": "党的十九大报告指出，中国特色社会主义进入新时代意味着？", "options": ["中华民族迎来了从站起来、富起来到强起来的伟大飞跃", "科学社会主义在21世纪的中国焕发出强大生机活力", "中国特色社会主义道路、理论、制度、文化不断发展，为解决人类问题贡献了中国智慧和中国方案", "我国已经跨越了社会主义初级阶段"], "answer": [0, 1, 2], "explanation": "新时代三重意义，我国仍处于社会主义初级阶段。"}, {"type": "multi", "points": 3, "question": "中国特色社会主义不是一成不变的，中国特色社会主义进入新时代意味着？", "options": ["这是承前启后、继往开来、在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代", "这是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代", "这是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代", "这是全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代"], "answer": [0, 1, 2, 3], "explanation": "以上均为新时代的科学内涵。"}, {"type": "multi", "points": 3, "question": "新时代十年伟大变革的里程碑意义体现在？", "options": ["中国共产党在革命性锻造中更加坚强有力", "我国综合国力显著提升", "中国特色社会主义制度更加成熟更加定型", "中华民族伟大复兴进入了不可逆转的历史进程"], "answer": [0, 1, 2, 3], "explanation": "四个方面的里程碑意义。"}, {"type": "choice", "points": 0, "question": "===== 第二章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "中华民族伟大复兴中国梦的内涵是？", "options": ["国家富强、民族振兴、人民幸福", "国家富强、社会和谐", "经济发展、文化繁荣", "全面建成小康社会"], "answer": 0, "explanation": "中国梦的核心内涵是国家富强、民族振兴、人民幸福。"}, {"type": "choice", "points": 2, "question": "中国式现代化的中国特色不包括？", "options": ["人口规模巨大的现代化", "全体人民同步富裕的现代化", "物质文明和精神文明相协调的现代化", "人与自然和谐共生的现代化"], "answer": 1, "explanation": "是全体人民共同富裕的现代化，不是同步富裕。"}, {"type": "choice", "points": 2, "question": "中国式现代化的本质要求中居于首位的是？", "options": ["实现高质量发展", "坚持中国共产党领导", "实现全体人民共同富裕", "发展全过程人民民主"], "answer": 1, "explanation": "坚持中国共产党领导是中国式现代化本质要求中的首要要求。"}, {"type": "choice", "points": 2, "question": "推进中国式现代化需要正确处理的重大关系不包括？", "options": ["顶层设计与实践探索", "效率与公平", "改革与革命", "自立自强与对外开放"], "answer": 2, "explanation": "六大关系：顶层设计与实践探索、战略与策略、守正与创新、效率与公平、活力与秩序、自立自强与对外开放。"}, {"type": "choice", "points": 2, "question": "全面建成小康社会的里程碑意义包括？", "options": ["兑现了党向人民、向历史作出的庄严承诺", "标志着第一个百年奋斗目标胜利实现", "极大彰显了中国特色社会主义制度的优势", "以上都是"], "answer": 3, "explanation": "三项意义均正确。"}, {"type": "choice", "points": 2, "question": "中国式现代化的重大原则不包括？", "options": ["坚持加强党的全面领导", "坚持中国特色社会主义道路", "坚持以经济建设为唯一中心", "坚持发扬斗争精神"], "answer": 2, "explanation": "五项重大原则：坚持党的全面领导、坚持中国特色社会主义道路、坚持以人民为中心、坚持深化改革开放、坚持发扬斗争精神。"}, {"type": "multi", "points": 3, "question": "中国式现代化的中国特色包括？", "options": ["人口规模巨大", "全体人民共同富裕", "物质文明和精神文明相协调", "人与自然和谐共生"], "answer": [0, 1, 2, 3], "explanation": "五大中国特色：人口规模巨大、全体人民共同富裕、两个文明相协调、人与自然和谐共生、走和平发展道路。"}, {"type": "multi", "points": 3, "question": "中国式现代化的本质要求包括？", "options": ["坚持中国共产党领导，坚持中国特色社会主义", "实现高质量发展，发展全过程人民民主", "丰富人民精神世界，实现全体人民共同富裕", "促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态"], "answer": [0, 1, 2, 3], "explanation": "九项本质要求均正确。"}, {"type": "multi", "points": 3, "question": "推进中国式现代化需要正确处理的重大关系有？", "options": ["顶层设计与实践探索", "战略与策略", "守正与创新", "效率与公平、活力与秩序、自立自强与对外开放"], "answer": [0, 1, 2, 3], "explanation": "六大关系均需正确处理。"}, {"type": "choice", "points": 0, "question": "===== 第三章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "中国特色社会主义最本质的特征是？", "options": ["以经济建设为中心", "中国共产党领导", "人民当家作主", "全面依法治国"], "answer": 1, "explanation": "中国共产党领导是中国特色社会主义最本质的特征。"}, {"type": "choice", "points": 2, "question": "中国特色社会主义制度的最大优势是？", "options": ["集中力量办大事", "中国共产党领导", "以人民为中心", "公有制为主体"], "answer": 1, "explanation": "中国共产党领导是中国特色社会主义制度的最大优势。"}, {"type": "choice", "points": 2, "question": "党的领导是全面的、系统的、整体的，关于'整体的'理解不正确的是？", "options": ["党的领导作为一个统一整体是不可分割的", "党中央作出的决策部署，各方面党组织都要贯彻落实", "党的某个组织可以不执行党中央的决策", "党委在同级各种组织中起领导核心作用"], "answer": 2, "explanation": "全党必须执行党中央决策部署，不可选择性执行。"}, {"type": "choice", "points": 2, "question": "党的领导的最高原则是？", "options": ["民主集中制", "党中央集中统一领导", "集体领导制度", "群众路线"], "answer": 1, "explanation": "党中央集中统一领导是党的领导的最高原则。"}, {"type": "multi", "points": 3, "question": "关于党的领导是全面的，下列说法正确的有？", "options": ["领导对象全面", "领导内容全面", "领导过程全面", "领导方式全面"], "answer": [0, 1, 2, 3], "explanation": "全面性体现在领导对象、内容、过程、方式四个方面。"}, {"type": "choice", "points": 0, "question": "===== 第四章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "'江山就是人民，人民就是江山'的深刻内涵不包括？", "options": ["人民是历史的创造者", "打江山、守江山，守的是人民的心", "人民立场是中国共产党的根本政治立场", "人民是国家权力的直接行使者"], "answer": 3, "explanation": "人民通过人民代表大会制度间接行使国家权力。"}, {"type": "choice", "points": 2, "question": "坚持人民至上的实践要求包括？", "options": ["人民对美好生活的向往就是党的奋斗目标", "党依靠人民创造历史伟业", "人民是党的工作的最高裁决者和最终评判者", "以上都是"], "answer": 3, "explanation": "三项均为坚持人民至上的实践要求。"}, {"type": "choice", "points": 2, "question": "推动全体人民共同富裕的原则不包括？", "options": ["鼓励勤劳创新致富", "坚持基本经济制度", "同步同时富裕", "尽力而为量力而行"], "answer": 2, "explanation": "共同富裕不是同步同时富裕，而是循序渐进。"}, {"type": "multi", "points": 3, "question": "推动全体人民共同富裕的原则包括？", "options": ["鼓励勤劳创新致富", "坚持基本经济制度", "尽力而为量力而行", "坚持循序渐进"], "answer": [0, 1, 2, 3], "explanation": "四项原则均正确。"}, {"type": "choice", "points": 0, "question": "===== 第五章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "改革开放是决定当代中国前途命运的？", "options": ["重要一招", "关键一招", "根本出路", "基本方式"], "answer": 1, "explanation": "改革开放是决定当代中国前途命运的关键一招。"}, {"type": "choice", "points": 2, "question": "全面深化改革总目标是？", "options": ["实现社会主义现代化", "完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化", "全面建成小康社会", "实现中华民族伟大复兴"], "answer": 1, "explanation": "全面深化改革总目标是完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。"}, {"type": "choice", "points": 2, "question": "关于全面深化改革开放的正确方法论，下列说法不正确的是？", "options": ["增强系统性、整体性、协同性", "加强顶层设计和摸着石头过河相结合", "胆子要大，步子要稳", "改革可以超越法律"], "answer": 3, "explanation": "坚持重大改革于法有据，改革不能超越法律。"}, {"type": "choice", "points": 2, "question": "全面深化改革开放的正确方向要求必须有利于？", "options": ["进一步解放思想", "进一步解放和发展社会生产力", "进一步解放和增进社会活力", "以上都是"], "answer": 3, "explanation": "三个'进一步解放'是全面深化改革开放的目的和条件。"}, {"type": "multi", "points": 3, "question": "全面深化改革开放是一场深刻革命，体现在？", "options": ["思想理论的深刻变革", "改革组织方式的深刻变革", "国家制度和治理体系的深刻变革", "人民广泛参与的深刻变革"], "answer": [0, 1, 2, 3], "explanation": "四个方面的深刻变革。"}, {"type": "multi", "points": 3, "question": "全面深化改革开放的正确方法论包括？", "options": ["增强系统性、整体性、协同性", "加强顶层设计和摸着石头过河相结合", "统筹改革、发展和稳定", "胆子要大，步子要稳；坚持重大改革于法有据"], "answer": [0, 1, 2, 3], "explanation": "五项方法论均正确。"}, {"type": "choice", "points": 0, "question": "===== 第六章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "新发展理念中，解决发展动力问题的是？", "options": ["协调", "绿色", "创新", "开放"], "answer": 2, "explanation": "创新是引领发展的第一动力，解决发展动力问题。"}, {"type": "choice", "points": 2, "question": "新发展理念中，解决社会公平正义问题的是？", "options": ["创新", "协调", "开放", "共享"], "answer": 3, "explanation": "共享注重解决社会公平正义问题。"}, {"type": "choice", "points": 2, "question": "高质量发展的根本目的是？", "options": ["经济增长", "满足人民日益增长的美好生活需要", "赶超发达国家", "扩大出口"], "answer": 1, "explanation": "高质量发展是能够很好满足人民日益增长的美好生活需要的发展。"}, {"type": "choice", "points": 2, "question": "我国社会主义基本经济制度不包括？", "options": ["公有制为主体、多种所有制经济共同发展", "按劳分配为主体、多种分配方式并存", "社会主义市场经济体制", "计划经济体制"], "answer": 3, "explanation": "我国实行社会主义市场经济体制，不是计划经济。"}, {"type": "choice", "points": 2, "question": "'两个毫不动摇'是指？", "options": ["毫不动摇巩固和发展公有制经济，毫不动摇鼓励、支持、引导非公有制经济发展", "毫不动摇坚持改革开放，毫不动摇坚持党的领导", "毫不动摇以经济建设为中心，毫不动摇坚持四项基本原则", "以上都不对"], "answer": 0, "explanation": "两个毫不动摇是对公有制经济和非公有制经济的基本政策。"}, {"type": "choice", "points": 2, "question": "构建新发展格局是？", "options": ["以国内大循环为主体、国内国际双循环相互促进", "以国际循环为主体", "完全依靠国内循环", "完全依靠国际循环"], "answer": 0, "explanation": "新发展格局是以国内大循环为主体、国内国际双循环相互促进。"}, {"type": "multi", "points": 3, "question": "新发展理念的内涵包括？", "options": ["创新发展", "协调发展", "绿色发展", "开放发展、共享发展"], "answer": [0, 1, 2, 3], "explanation": "创新、协调、绿色、开放、共享五大发展理念。"}, {"type": "multi", "points": 3, "question": "高质量发展的重要意义包括？", "options": ["为全面建设社会主义现代化国家提供更为坚实的物质基础", "是不断满足人民对美好生活需要的重要保证", "是维护国家长治久安的必然要求", "可以解决一切社会问题"], "answer": [0, 1, 2], "explanation": "高质量发展不能解决一切社会问题。"}, {"type": "choice", "points": 0, "question": "===== 第七章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "教育、科技、人才在全面建设社会主义现代化国家中的地位是？", "options": ["基础性、战略性支撑", "辅助性支撑", "次要地位", "阶段性任务"], "answer": 0, "explanation": "教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑。"}, {"type": "choice", "points": 2, "question": "在全面建设社会主义现代化国家中，教育的作用是？", "options": ["强大动力", "坚实基础", "有力支撑", "根本保证"], "answer": 1, "explanation": "教育是坚实基础，科技是强大动力，人才是有力支撑。"}, {"type": "choice", "points": 2, "question": "科技自立自强是？", "options": ["可有可无的选择", "国家强盛之基、安全之要", "短期策略", "权宜之计"], "answer": 1, "explanation": "科技自立自强是国家强盛之基、安全之要。"}, {"type": "choice", "points": 2, "question": "教育是？", "options": ["国之大计、党之大计", "权宜之计", "阶段性任务", "次要任务"], "answer": 0, "explanation": "教育是国之大计、党之大计，功在当代、利在千秋的德政工程。"}, {"type": "multi", "points": 3, "question": "教育、科技、人才三者的内在逻辑是？", "options": ["教育是全面建设社会主义现代化国家的坚实基础", "科技是全面建设社会主义现代化国家的强大动力", "人才是全面建设社会主义现代化国家的有力支撑", "三者相互独立，没有关联"], "answer": [0, 1, 2], "explanation": "三者内在统一、相互支撑，一体推进教育强国、科技强国、人才强国建设。"}, {"type": "choice", "points": 0, "question": "===== 第八章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "社会主义民主政治的本质属性是？", "options": ["选举民主", "全过程人民民主", "协商民主", "直接民主"], "answer": 1, "explanation": "全过程人民民主是社会主义民主政治的本质属性。"}, {"type": "choice", "points": 2, "question": "我国的根本政治制度是？", "options": ["中国共产党领导的多党合作和政治协商制度", "人民代表大会制度", "民族区域自治制度", "基层群众自治制度"], "answer": 1, "explanation": "人民代表大会制度是我国的根本政治制度。"}, {"type": "choice", "points": 2, "question": "全过程人民民主的全链条不包括？", "options": ["民主选举", "民主协商", "民主决策", "民主专政"], "answer": 3, "explanation": "全链条包括民主选举、民主协商、民主决策、民主管理、民主监督。"}, {"type": "choice", "points": 2, "question": "下列关于全过程人民民主的说法不正确的是？", "options": ["是最广泛的民主", "是最真实的民主", "是最管用的民主", "是西方民主的翻版"], "answer": 3, "explanation": "全过程人民民主是中国特色的民主形式，不是西方民主的翻版。"}, {"type": "multi", "points": 3, "question": "全过程人民民主是社会主义民主政治的伟大创造，体现为？", "options": ["过程民主和成果民主相辅相成", "程序民主和实质民主有机结合", "直接民主和间接民主相互配合", "人民民主和国家意志有机统一"], "answer": [0, 1, 2, 3], "explanation": "四个统一体现了全过程人民民主的特色。"}, {"type": "multi", "points": 3, "question": "全过程人民民主的全方位体现在？", "options": ["层级的全方位（中央、地方、基层）", "形式的全方位（选举民主、协商民主、基层民主）", "组织的全方位", "以上都不是"], "answer": [0, 1, 2], "explanation": "全过程人民民主的全方位包括层级、形式、组织三个维度。"}, {"type": "choice", "points": 0, "question": "===== 第九章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "全面依法治国是国家治理的？", "options": ["一场深刻革命", "权宜之计", "阶段性任务", "辅助手段"], "answer": 0, "explanation": "全面依法治国是国家治理的一场深刻革命。"}, {"type": "choice", "points": 2, "question": "中国特色社会主义法治之魂是？", "options": ["法律至上", "坚持党的领导", "司法独立", "三权分立"], "answer": 1, "explanation": "坚持党的领导是中国特色社会主义法治之魂。"}, {"type": "choice", "points": 2, "question": "'法制'与'法治'的区别不包括？", "options": ["法制侧重立法，是静态的；法治既重立法又重执法，是动态的", "法制任何历史阶段都存在；法治是近代产物", "法制有明确价值观要求；法治没有", "法制服务于权力；法治约束公权力"], "answer": 2, "explanation": "法治有明确的价值观要求，追求社会公平正义；法制没有。"}, {"type": "choice", "points": 2, "question": "中国特色社会主义法治体系不包括？", "options": ["完备的法律规范体系", "高效的法治实施体系", "独立的法律解释体系", "严密的法治监督体系"], "answer": 2, "explanation": "五大体系：法律规范体系、法治实施体系、法治监督体系、法治保障体系、党内法规体系。"}, {"type": "choice", "points": 2, "question": "中国特色社会主义法治道路的基本原则不包括？", "options": ["坚持党的领导", "坚持人民主体地位", "坚持三权分立", "坚持依法治国和以德治国相结合"], "answer": 2, "explanation": "中国不搞三权分立，五项基本原则：党的领导、人民主体地位、法律面前人人平等、依法治国与以德治国结合、从中国实际出发。"}, {"type": "choice", "points": 0, "question": "===== 第十章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "一个国家、一个民族发展中最基本、最深沉、最持久的力量是？", "options": ["经济实力", "军事实力", "文化自信", "科技创新"], "answer": 2, "explanation": "文化自信是更基础、更广泛、更深厚的自信。"}, {"type": "choice", "points": 2, "question": "坚定文化自信的深厚基础是？", "options": ["革命文化", "社会主义先进文化", "中华优秀传统文化", "外来文化"], "answer": 2, "explanation": "中华优秀传统文化是坚定文化自信的深厚基础。"}, {"type": "choice", "points": 2, "question": "中华文明的突出特性不包括？", "options": ["连续性", "创新性", "排他性", "包容性"], "answer": 2, "explanation": "五大特性：连续性、创新性、统一性、包容性、和平性。"}, {"type": "choice", "points": 2, "question": "坚持马克思主义在意识形态领域指导地位的根本制度是？", "options": ["暂时性要求", "恪守党的本质属性、巩固党的团结统一的必然要求", "选择性要求", "形式上的要求"], "answer": 1, "explanation": "是恪守党的本质属性、巩固党的团结统一的必然要求。"}, {"type": "multi", "points": 3, "question": "坚定文化自信的现实基础和坚强基石包括？", "options": ["中华优秀传统文化是深厚基础", "革命文化和社会主义先进文化是坚强基石", "中国特色社会主义伟大实践是现实基础", "西方文化是重要补充"], "answer": [0, 1, 2], "explanation": "文化自信来自中华优秀传统文化、革命文化和社会主义先进文化、中国特色社会主义伟大实践。"}, {"type": "choice", "points": 0, "question": "===== 第十一章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "解决民生问题的'总钥匙'是？", "options": ["社会保障", "发展", "分配制度", "政府补贴"], "answer": 1, "explanation": "发展是解决民生问题的总钥匙。"}, {"type": "choice", "points": 2, "question": "增进民生福祉的工作思路是？", "options": ["坚守底线、突出重点、完善制度、引导预期", "全面覆盖、平均分配", "政府全包、全民免费", "完全市场化"], "answer": 0, "explanation": "十六字方针：坚守底线、突出重点、完善制度、引导预期。"}, {"type": "choice", "points": 2, "question": "在发展中增进民生福祉的重要方针是？", "options": ["尽力而为、量力而行", "全力而为、不计代价", "无为而治", "完全依赖市场"], "answer": 0, "explanation": "尽力而为、量力而行是重要方针。"}, {"type": "multi", "points": 3, "question": "提高人民生活品质的主要着力点包括？", "options": ["完善分配制度", "实施就业优先战略", "健全社会保障体系", "推进健康中国建设"], "answer": [0, 1, 2, 3], "explanation": "四个着力点均正确。"}, {"type": "choice", "points": 0, "question": "===== 第十二章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "'绿水青山就是金山银山'阐明了什么关系？", "options": ["经济发展与生态环境保护之间的关系", "城市与农村的关系", "工业与农业的关系", "国内与国际的关系"], "answer": 0, "explanation": "阐明了经济发展与生态环境保护之间的辩证关系。"}, {"type": "choice", "points": 2, "question": "'绿水青山就是金山银山'揭示的道理是？", "options": ["保护生态环境就是保护生产力", "生态环境与生产力无关", "先发展后保护", "只保护不发展"], "answer": 0, "explanation": "保护生态环境就是保护生产力，改善生态环境就是发展生产力。"}, {"type": "choice", "points": 2, "question": "建设美丽中国的主要任务不包括？", "options": ["加快发展方式绿色转型", "坚持山水林田湖草沙一体化保护和系统治理", "放弃经济发展保护环境", "用最严格制度最严密法治保护生态环境"], "answer": 2, "explanation": "不是放弃经济发展，而是在发展中保护、在保护中发展。"}, {"type": "choice", "points": 0, "question": "===== 第十三章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "总体国家安全观以什么为宗旨？", "options": ["政治安全", "人民安全", "经济安全", "军事安全"], "answer": 1, "explanation": "以人民安全为宗旨。"}, {"type": "choice", "points": 2, "question": "总体国家安全观以什么为根本？", "options": ["人民安全", "经济安全", "政治安全", "军事安全"], "answer": 2, "explanation": "以政治安全为根本。"}, {"type": "choice", "points": 2, "question": "总体国家安全观的关键是？", "options": ["政治", "总体", "经济", "军事"], "answer": 1, "explanation": "总体国家安全观的关键是'总体'，强调大安全理念、科学统筹、打总体战。"}, {"type": "multi", "points": 3, "question": "总体国家安全观的'五大要素'包括？", "options": ["以人民安全为宗旨", "以政治安全为根本", "以经济安全为基础", "以军事、科技、文化、社会安全为保障；以促进国际安全为依托"], "answer": [0, 1, 2, 3], "explanation": "五大要素均正确。"}, {"type": "multi", "points": 3, "question": "总体国家安全观强调的'五个统筹'包括？", "options": ["统筹外部安全和内部安全", "统筹国土安全和国民安全", "统筹传统安全和非传统安全", "统筹自身安全和共同安全；统筹维护国家安全和塑造国家安全"], "answer": [0, 1, 2, 3], "explanation": "五个统筹均正确。"}, {"type": "choice", "points": 0, "question": "===== 第十四章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "党在新时代的强军目标是？", "options": ["建设一支听党指挥、能打胜仗、作风优良的人民军队", "建设世界最大规模军队", "发展核武器", "扩充军队数量"], "answer": 0, "explanation": "听党指挥、能打胜仗、作风优良，建成世界一流军队。"}, {"type": "choice", "points": 2, "question": "决定军队建设政治方向的是？", "options": ["能打胜仗", "听党指挥", "作风优良", "装备先进"], "answer": 1, "explanation": "听党指挥决定军队建设的政治方向。"}, {"type": "choice", "points": 2, "question": "人民军队的建军之本、强军之魂是？", "options": ["先进的武器装备", "坚持党对人民军队的绝对领导", "充足的军费", "庞大的军队规模"], "answer": 1, "explanation": "坚持党对人民军队的绝对领导是建军之本、强军之魂。"}, {"type": "choice", "points": 0, "question": "===== 第十五章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "'一国两制'方针的最高原则是？", "options": ["保持香港澳门繁荣稳定", "维护国家主权、安全、发展利益", "保障特别行政区高度自治权", "维持资本主义制度不变"], "answer": 1, "explanation": "维护国家主权、安全、发展利益是'一国两制'方针的最高原则。"}, {"type": "choice", "points": 2, "question": "关于'一国'和'两制'的关系，正确的说法是？", "options": ["'一国'是实行'两制'的前提和基础", "'两制'优先于'一国'", "两者并列平等", "两者互不相干"], "answer": 0, "explanation": "'一国'是前提和基础，'两制'从属和派生于'一国'。"}, {"type": "choice", "points": 2, "question": "'一国两制'的根本宗旨是？", "options": ["维护国家主权、安全、发展利益，保持香港澳门长期繁荣稳定", "让香港澳门完全独立", "改变国家主体社会制度", "削弱中央权力"], "answer": 0, "explanation": "根本宗旨是维护国家主权安全发展利益和保持港澳长期繁荣稳定。"}, {"type": "multi", "points": 3, "question": "'一国两制'的重大意义包括？", "options": ["是中国共产党领导人民实现祖国和平统一的成功实践", "是中华民族对人类政治文明的独特贡献", "包含中华文化中的和合理念", "为国际社会解决类似问题提供中国思路、中国方案"], "answer": [0, 1, 2, 3], "explanation": "四项意义均正确。"}, {"type": "multi", "points": 3, "question": "香港、澳门特别行政区享有的高度自治权包括？", "options": ["行政管理权", "立法权", "独立的司法权和终审权", "外交权"], "answer": [0, 1, 2], "explanation": "外交权属于中央，特别行政区不享有外交权。"}, {"type": "choice", "points": 0, "question": "===== 第十六章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "新型国际关系'新'在何处？", "options": ["新在合作共赢", "新在对抗制衡", "新在结盟对抗", "新在零和博弈"], "answer": 0, "explanation": "新型国际关系'新'在合作共赢，摒弃赢者通吃的旧思维。"}, {"type": "choice", "points": 2, "question": "中国特色大国外交的基本原则是？", "options": ["走和平发展道路", "走军事扩张道路", "走结盟对抗道路", "走孤立主义道路"], "answer": 0, "explanation": "走和平发展道路是新时代中国外交的基本原则。"}, {"type": "choice", "points": 2, "question": "人类命运共同体的核心内涵是？", "options": ["每个民族、每个国家的前途命运都紧紧联系在一起，风雨同舟，荣辱与共", "各国各自为政", "强国主导世界", "文明冲突论"], "answer": 0, "explanation": "人类命运共同体强调命运与共、风雨同舟。"}, {"type": "choice", "points": 2, "question": "关于全人类共同价值与西方'普世价值'的区别，下列说法错误的是？", "options": ["全人类共同价值代表全人类的共同利益；西方'普世价值'代表西方资产阶级利益", "全人类共同价值主张求同存异；西方'普世价值'主张唯我独尊", "两者本质上是相同的", "全人类共同价值是维护世界和平发展的价值遵循；西方'普世价值'是推行霸权主义的工具"], "answer": 2, "explanation": "全人类共同价值与西方'普世价值'有本质区别，不可混为一谈。"}, {"type": "choice", "points": 2, "question": "全人类共同价值的主要内容是？", "options": ["和平、发展、公平、正义、民主、自由", "民主、自由、平等、人权", "博爱、平等、自由", "以上都不是"], "answer": 0, "explanation": "全人类共同价值：和平、发展、公平、正义、民主、自由。"}, {"type": "multi", "points": 3, "question": "当今世界百年未有之大变局的表现包括？", "options": ["国际力量对比深刻变化", "新一轮科技革命和产业变革深入发展", "国际体系和国际秩序深度调整", "世界已经完全和平稳定"], "answer": [0, 1, 2], "explanation": "世界仍面临诸多挑战，不能说已经完全和平稳定。"}, {"type": "multi", "points": 3, "question": "全面推进中国特色大国外交的布局包括？", "options": ["促进大国协调合作", "坚持亲诚惠容周边外交方针", "加强同发展中国家团结合作", "构建新型政党关系"], "answer": [0, 1, 2, 3], "explanation": "外交布局涵盖大国关系、周边外交、发展中国家合作、政党关系四个维度。"}, {"type": "multi", "points": 3, "question": "全人类共同价值与西方'普世价值'的区别体现在？", "options": ["价值主体不同：世界人民 vs 西方资产阶级", "利益取向不同：全人类共同利益 vs 西方资产阶级利益", "实现形式不同：求同存异 vs 唯我独尊", "本质特征不同：价值遵循 vs 霸权工具"], "answer": [0, 1, 2, 3], "explanation": "四项区别均正确。"}, {"type": "multi", "points": 3, "question": "人类各种文明之间的交流是推动世界和平发展的重要动力。关于文明交流互鉴，正确的理解是？", "options": ["文明交流超越文明隔阂", "文明互鉴超越文明冲突", "文明共存超越文明优越", "文明应当相互取代"], "answer": [0, 1, 2], "explanation": "文明不应当相互取代，而应当共存互鉴。"}, {"type": "choice", "points": 0, "question": "===== 第十七章 =====", "options": [], "answer": -1, "explanation": ""}, {"type": "choice", "points": 2, "question": "新时代党的建设的鲜明主题是？", "options": ["全面从严治党", "经济建设", "文化建设", "生态建设"], "answer": 0, "explanation": "全面从严治党是新时代党的建设的鲜明主题。"}, {"type": "choice", "points": 2, "question": "党的政治建设的首要任务是？", "options": ["发展经济", "保证全党服从中央，坚持党中央权威和集中统一领导", "改善民生", "对外开放"], "answer": 1, "explanation": "保证全党服从中央、坚持党中央权威和集中统一领导是党的政治建设的首要任务。"}, {"type": "choice", "points": 2, "question": "跳出历史周期率的第二个答案是？", "options": ["让人民来监督政府", "党的自我革命", "民主制度", "权力制衡"], "answer": 1, "explanation": "第一个答案是毛泽东提出的'让人民来监督政府'，第二个答案是党的自我革命。"}, {"type": "choice", "points": 2, "question": "党的自我革命四个'自我'不包括？", "options": ["自我净化", "自我完善", "自我革新", "自我否定"], "answer": 3, "explanation": "四个自我：自我净化、自我完善、自我革新、自我提高。"}, {"type": "choice", "points": 2, "question": "中国共产党区别于其他政党的显著标志是？", "options": ["执政时间长", "勇于自我革命", "党员数量多", "组织规模大"], "answer": 1, "explanation": "勇于自我革命是中国共产党区别于其他政党的显著标志。"}, {"type": "choice", "points": 2, "question": "全面从严治党的'5+2'建设框架中不包括？", "options": ["政治建设", "思想建设", "军事建设", "纪律建设"], "answer": 2, "explanation": "5+2：政治建设、思想建设、组织建设、作风建设、纪律建设 + 制度建设、反腐败斗争。"}, {"type": "multi", "points": 3, "question": "党的自我革命的四个'自我'包括？", "options": ["自我净化", "自我完善", "自我革新", "自我提高"], "answer": [0, 1, 2, 3], "explanation": "四个自我：自我净化、自我完善、自我革新、自我提高。"}, {"type": "multi", "points": 3, "question": "全面从严治党的重大意义包括？", "options": ["从严治党是马克思主义政党的政治优势", "全面从严治党是实现民族复兴的根本保证", "全面从严治党是决定党兴衰成败的关键因素", "全面从严治党只是阶段性任务"], "answer": [0, 1, 2], "explanation": "全面从严治党是长期战略，不是阶段性任务。"}, {"type": "multi", "points": 3, "question": "反腐败斗争的相关表述正确的有？", "options": ["反腐败斗争取得压倒性胜利并全面巩固", "以党的政治建设为统领", "全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设", "把制度建设贯穿其中"], "answer": [0, 1, 2, 3], "explanation": "四项表述均正确。"}, {"type": "multi", "points": 3, "question": "关于党的自我革命，下列表述正确的有？", "options": ["勇于自我革命是党区别于其他政党的显著标志", "自我净化就是要清除一切侵蚀党的健康肌体的病毒", "自我完善就是要构建系统完备、科学规范、运行有效的制度体系", "自我提高就是要永不僵化、永不停滞"], "answer": [0, 1, 2, 3], "explanation": "四个方面的表述均正确。"}];
+var LABELS = {"page_title": "章节测试", "section": {"choice": "一、选择题", "multi": "二、多选题", "tf": "三、判断题", "fill": "四、填空题", "short": "五、简答题", "calc": "六、计算题", "code": "七、代码题", "essay": "八、问答题", "comprehensive": "九、综合题"}, "section_order": ["choice", "multi", "tf", "fill", "short", "calc", "code", "essay", "comprehensive"], "points_suffix": "分", "true_label": "正确", "false_label": "错误", "placeholder": "在此作答...", "code_placeholder": "在此编写代码...", "pitfall_prefix": "易错提醒：", "correct_label": "正确", "wrong_label": "错误", "partial_label": "部分正确", "answer_prefix": "正确答案：", "reference_label": "参考答案", "graded_label": "已批改", "grade_button": "提交批改", "score_label": "总分", "duration_prefix": "满分 100 分 | 建议 ", "duration_suffix": " 分钟 | 选择答案后点击提交批改"};
+
+// ─── Answer normalization (robust to how the JSON was authored) ──────
+// tf / choice answers may arrive as int index, boolean, letter ("A"),
+// or label string ("正确"/"错误"/"对"/"错"). All are coerced to an
+// option index so grading never silently fails on a type mismatch.
+
+function tfAnswerIndex(ans) {
+  // option 0 = true_label (正确), option 1 = false_label (错误)
+  if (typeof ans === 'boolean') return ans ? 0 : 1;
+  if (typeof ans === 'number') return ans === 0 ? 0 : 1;
+  var s = ('' + ans).trim().toLowerCase();
+  var truthy = ['0', 't', 'true', '正确', '对', '是', 'yes', 'y', '√', '✓'];
+  var falsy  = ['1', 'f', 'false', '错误', '错', '否', 'no', 'n', '×', 'x'];
+  if (truthy.indexOf(s) !== -1) return 0;
+  if (falsy.indexOf(s) !== -1) return 1;
+  return ans ? 0 : 1;
+}
+
+function choiceAnswerIndex(ans, options) {
+  if (typeof ans === 'number') return ans;
+  var s = ('' + ans).trim();
+  if (/^[A-Za-z]$/.test(s)) return s.toUpperCase().charCodeAt(0) - 65;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if (options) {
+    for (var i = 0; i < options.length; i++) {
+      if (('' + options[i]).trim() === s) return i;
+    }
+  }
+  return parseInt(s, 10);
+}
+
+function multiAnswerSet(ans, options) {
+  var arr = Array.isArray(ans) ? ans : [ans];
+  var set = {};
+  for (var i = 0; i < arr.length; i++) {
+    set[choiceAnswerIndex(arr[i], options)] = true;
+  }
+  return set;
+}
+
+// Normalize free text for fill-in-the-blank comparison: trim, lowercase,
+// drop surrounding whitespace and common punctuation, unify full/half width.
+function normText(s) {
+  s = ('' + s).trim().toLowerCase();
+  s = s.replace(/[\s　]+/g, '');
+  s = s.replace(/[.,;:!?。，、；：！？“”"'（）()【】\[\]<>《》]/g, '');
+  // full-width ASCII -> half-width
+  s = s.replace(/[！-～]/g, function (c) {
+    return String.fromCharCode(c.charCodeAt(0) - 0xfee0);
+  });
+  return s;
+}
+
+// How many blanks does a fill question have? Count underscore / ＿ runs.
+function fillBlankCount(question) {
+  var m = ('' + question).match(/(_{2,}|＿+)/g);
+  return m ? m.length : 0;
+}
+
+// Coerce a fill `answer` into an array (one entry per blank) of accepted
+// answer lists. Handles: string, [synonyms], [[blank1 syns],[blank2 syns]].
+function fillBlankAnswers(ans, nBlanks) {
+  if (nBlanks < 1) nBlanks = 1;
+  if (!Array.isArray(ans)) return padBlanks([[ans]], nBlanks);
+  if (ans.length && Array.isArray(ans[0])) return padBlanks(ans, nBlanks);
+  // flat array of strings
+  if (nBlanks === 1) return [ans];                 // synonyms for one blank
+  if (ans.length === nBlanks) {                    // one answer per blank
+    return ans.map(function (a) { return [a]; });
+  }
+  return padBlanks([ans], nBlanks);                // ambiguous -> all on blank 1
+}
+
+function padBlanks(arr, n) {
+  var out = arr.slice(0, n);
+  while (out.length < n) out.push(['']);
+  return out;
+}
+
+// ─── Build ───────────────────────────────────────────────────────────
+
+function build() {
+  var container = document.getElementById('questions-container');
+  if (!container) { console.error('ExamPass: questions-container not found'); return; }
+
+  // Stable-sort questions by section order so headings group correctly
+  // regardless of input order.
+  var order = LABELS.section_order || [];
+  Q.forEach(function (q, i) { q._i = i; });
+  Q.sort(function (a, b) {
+    var oa = order.indexOf(a.type); if (oa === -1) oa = 99;
+    var ob = order.indexOf(b.type); if (ob === -1) ob = 99;
+    return oa - ob || a._i - b._i;
+  });
+
+  var h = '';
+  var sec = '';
+  var titles = LABELS.section;
+
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (q.type !== sec) {
+      sec = q.type;
+      if (titles[q.type]) h += '<h3>' + titles[q.type] + '</h3>';
+    }
+
+    var qid = 'q' + i;
+    h += '<div class="q-card" id="card-' + qid + '">';
+    h += '<div class="q-num">' + (i + 1) + '. (' + q.points + ' ' + LABELS.points_suffix + ')</div>';
+
+    if (q.type === 'fill') {
+      h += '<div class="q-text">' + renderFill(q, qid) + '</div>';
+    } else {
+      h += '<div class="q-text">' + q.question + '</div>';
+    }
+
+    if (q.type === 'choice') {
+      var opts = q.options || [];
+      for (var j = 0; j < opts.length; j++) {
+        h += '<label class="option" id="opt-' + qid + '-' + j + '" onclick="sel(\'' + qid + '\',' + j + ')">';
+        h += '<input type="radio" name="' + qid + '" value="' + j + '">' + String.fromCharCode(65 + j) + '. ' + opts[j] + '</label>';
+      }
+    } else if (q.type === 'multi') {
+      var mopts = q.options || [];
+      for (var k = 0; k < mopts.length; k++) {
+        h += '<label class="option" id="opt-' + qid + '-' + k + '" onclick="toggle(\'' + qid + '\',' + k + ')">';
+        h += '<input type="checkbox" name="' + qid + '" value="' + k + '">' + String.fromCharCode(65 + k) + '. ' + mopts[k] + '</label>';
+      }
+    } else if (q.type === 'tf') {
+      h += '<label class="option" id="opt-' + qid + '-0" onclick="sel(\'' + qid + '\',0)">';
+      h += '<input type="radio" name="' + qid + '" value="0">' + LABELS.true_label + '</label>';
+      h += '<label class="option" id="opt-' + qid + '-1" onclick="sel(\'' + qid + '\',1)">';
+      h += '<input type="radio" name="' + qid + '" value="1">' + LABELS.false_label + '</label>';
+    } else if (q.type === 'fill') {
+      // inputs already rendered inline inside q-text
+    } else if (q.type === 'code') {
+      h += '<textarea class="q-textarea q-code" id="text-' + qid + '" placeholder="' + (LABELS.code_placeholder || LABELS.placeholder) + '" rows="8" spellcheck="false"></textarea>';
+    } else {
+      h += '<textarea class="q-textarea" id="text-' + qid + '" placeholder="' + LABELS.placeholder + '" rows="3"></textarea>';
+    }
+
+    h += '<div class="result" id="result-' + qid + '">';
+    h += '<span class="badge" id="badge-' + qid + '"></span><span id="correct-' + qid + '"></span>';
+    h += '<div class="explanation">' + (q.explanation || '') + '</div>';
+    if (q.pitfall) {
+      h += '<div class="pitfall">' + LABELS.pitfall_prefix + q.pitfall + '</div>';
+    }
+    h += '</div></div>';
+  }
+
+  container.innerHTML = h;
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+// Render fill question text with inline <input> boxes replacing blanks.
+function renderFill(q, qid) {
+  var nBlanks = fillBlankCount(q.question);
+  var k = 0;
+  var html = ('' + q.question).replace(/(_{2,}|＿+)/g, function () {
+    var inp = '<input type="text" class="fill-input" id="fill-' + qid + '-' + k + '" autocomplete="off" spellcheck="false">';
+    k++;
+    return inp;
+  });
+  if (k === 0) {
+    // No markers in text -> append boxes based on answer shape
+    var n = fillBlankAnswers(q.answer, 1).length;
+    var ans = q.answer;
+    if (Array.isArray(ans)) n = Array.isArray(ans[0]) ? ans.length : (ans.length || 1);
+    if (n < 1) n = 1;
+    html += '<div class="fill-row">';
+    for (var b = 0; b < n; b++) {
+      if (n > 1) html += '<span class="fill-tag">' + (b + 1) + '.</span>';
+      html += '<input type="text" class="fill-input" id="fill-' + qid + '-' + b + '" autocomplete="off" spellcheck="false">';
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+document.addEventListener('DOMContentLoaded', build);
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  build();
+}
+
+// ─── Selection handlers ──────────────────────────────────────────────
+
+function sel(qid, idx) {
+  var prefix = 'opt-' + qid + '-';
+  var all = document.querySelectorAll('[id^="' + prefix + '"]');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+  var target = document.getElementById('opt-' + qid + '-' + idx);
+  if (target) target.classList.add('selected');
+  var radio = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  if (radio) radio.checked = true;
+}
+
+function toggle(qid, idx) {
+  var box = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  var label = document.getElementById('opt-' + qid + '-' + idx);
+  if (!box) return;
+  box.checked = !box.checked;
+  if (label) label.classList.toggle('selected', box.checked);
+}
+
+// ─── Grading ─────────────────────────────────────────────────────────
+
+function gradeAll() {
+  var score = 0;
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var card = document.getElementById('card-' + qid);
+    var result = document.getElementById('result-' + qid);
+    var badge = document.getElementById('badge-' + qid);
+    var correctEl = document.getElementById('correct-' + qid);
+    if (!card || !result) continue;
+
+    result.style.display = 'block';
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      score += gradeSingle(q, qid, card, badge, correctEl);
+    } else if (q.type === 'multi') {
+      score += gradeMulti(q, qid, card, badge, correctEl);
+    } else if (q.type === 'fill') {
+      score += gradeFill(q, qid, card, badge, correctEl);
+    } else {
+      card.classList.add('correct');
+      badge.className = 'badge badge-ref';
+      badge.textContent = LABELS.reference_label;
+    }
+  }
+
+  var sb = document.getElementById('score-box');
+  if (sb) {
+    sb.style.display = 'block';
+    document.getElementById('score-num').textContent = roundScore(score);
+    sb.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var opts = document.querySelectorAll('.option');
+  for (var a = 0; a < opts.length; a++) opts[a].style.pointerEvents = 'none';
+  var tas = document.querySelectorAll('.q-textarea');
+  for (var b = 0; b < tas.length; b++) tas[b].disabled = true;
+  var fis = document.querySelectorAll('.fill-input');
+  for (var c = 0; c < fis.length; c++) fis[c].disabled = true;
+
+  var btn = document.getElementById('grade-btn');
+  if (btn) { btn.disabled = true; btn.textContent = LABELS.graded_label; }
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+function roundScore(s) {
+  return Math.round(s * 10) / 10;
+}
+
+function gradeSingle(q, qid, card, badge, correctEl) {
+  var ansIdx = q.type === 'tf' ? tfAnswerIndex(q.answer) : choiceAnswerIndex(q.answer, q.options);
+  var radio = document.querySelector('input[name="' + qid + '"]:checked');
+  if (radio && parseInt(radio.value, 10) === ansIdx) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+    var ok = document.getElementById('opt-' + qid + '-' + ansIdx);
+    if (ok) ok.classList.add('correct-answer');
+    return q.points;
+  }
+  card.classList.add('wrong');
+  badge.className = 'badge badge-no';
+  badge.textContent = LABELS.wrong_label;
+  var ansText = q.type === 'choice'
+    ? String.fromCharCode(65 + ansIdx) + '. ' + (q.options ? q.options[ansIdx] : '')
+    : (ansIdx === 0 ? LABELS.true_label : LABELS.false_label);
+  correctEl.innerHTML = LABELS.answer_prefix + ansText;
+  if (radio) {
+    var wrongOpt = document.getElementById('opt-' + qid + '-' + radio.value);
+    if (wrongOpt) wrongOpt.classList.add('wrong-answer');
+  }
+  var corr = document.getElementById('opt-' + qid + '-' + ansIdx);
+  if (corr) corr.classList.add('correct-answer');
+  return 0;
+}
+
+function gradeMulti(q, qid, card, badge, correctEl) {
+  var want = multiAnswerSet(q.answer, q.options);
+  var wantKeys = Object.keys(want).map(Number);
+  var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+  var picked = [];
+  for (var i = 0; i < checked.length; i++) picked.push(parseInt(checked[i].value, 10));
+
+  var anyWrong = false, hitCorrect = 0;
+  for (var p = 0; p < picked.length; p++) {
+    if (want[picked[p]]) hitCorrect++;
+    else anyWrong = true;
+  }
+
+  // reveal correct / wrong option markers
+  var mopts = q.options || [];
+  for (var j = 0; j < mopts.length; j++) {
+    var el = document.getElementById('opt-' + qid + '-' + j);
+    if (!el) continue;
+    if (want[j]) el.classList.add('correct-answer');
+    else if (picked.indexOf(j) !== -1) el.classList.add('wrong-answer');
+  }
+
+  var earned;
+  if (!anyWrong && hitCorrect === wantKeys.length && picked.length === wantKeys.length) {
+    earned = q.points;
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+  } else if (!anyWrong && hitCorrect > 0) {
+    // 少选不错选 -> partial credit
+    earned = roundScore(q.points * hitCorrect / wantKeys.length);
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  } else {
+    earned = 0;
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  }
+  return earned;
+}
+
+function multiAnswerText(keys, options) {
+  return keys.sort(function (a, b) { return a - b; }).map(function (k) {
+    return String.fromCharCode(65 + k) + '. ' + (options ? options[k] : '');
+  }).join('  ');
+}
+
+function gradeFill(q, qid, card, badge, correctEl) {
+  var nBlanks = fillBlankCount(q.question);
+  var blanks = fillBlankAnswers(q.answer, nBlanks);
+  var n = blanks.length;
+  var hit = 0;
+  var displays = [];
+
+  for (var b = 0; b < n; b++) {
+    var inp = document.getElementById('fill-' + qid + '-' + b);
+    var accepted = blanks[b] || [''];
+    var user = inp ? normText(inp.value) : '';
+    var ok = false;
+    for (var a = 0; a < accepted.length; a++) {
+      if (accepted[a] !== '' && normText(accepted[a]) === user && user !== '') { ok = true; break; }
+    }
+    if (inp) inp.classList.add(ok ? 'fill-ok' : 'fill-no');
+    if (ok) hit++;
+    displays.push((n > 1 ? (b + 1) + '. ' : '') + accepted.filter(function (x) { return x !== ''; }).join(' / '));
+  }
+
+  var earned = roundScore(q.points * hit / n);
+  correctEl.innerHTML = LABELS.answer_prefix + displays.join('   ');
+
+  if (hit === n) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+  } else if (hit > 0) {
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+  } else {
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+  }
+  return earned;
+}
+
+</script>
+</body>
+</html>

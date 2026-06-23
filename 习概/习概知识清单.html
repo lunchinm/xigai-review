@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>习近平新时代中国特色社会主义思想 知识清单</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Chapter Test Link Button ── */
+.chapter-test-link { text-align: right; margin: 12px 0 0; }
+.chapter-test-link a {
+  display: inline-block; padding: 7px 20px;
+  background: var(--accent); color: #fff; border-radius: var(--radius);
+  font-weight: 600; text-decoration: none; font-size: 0.95em;
+  transition: background 0.2s, transform 0.15s;
+}
+.chapter-test-link a:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>习近平新时代中国特色社会主义思想 知识清单</h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s60251127">导论</a></li>
+  <li><a href="#s67418539">一、习近平新时代中国特色社会主义思想的创立背景 必考</a></li>
+  <li><a href="#s74996579">二、是"两个结合"的重大成果 必考</a></li>
+  <li><a href="#s67334592">三、科学体系——回答的重大时代课题 必考</a></li>
+  <li><a href="#s53357370">四、"十个明确"——理论大厦的主体 重点</a></li>
+  <li><a href="#s40502560">五、"十四个坚持"——基本方略 重点</a></li>
+  <li><a href="#s20358644">六、"十三个方面成就" 高频</a></li>
+  <li><a href="#s41386340">七、"六个必须坚持"——世界观和方法论 必考</a></li>
+  <li><a href="#s85401317">八、历史地位 必考</a></li>
+  <li><a href="#s70738688">九、"两个确立"的决定性意义 必考</a></li>
+<li><a href="#s60074123">第一章 新时代坚持和发展中国特色社会主义</a></li>
+  <li><a href="#s31627145">1. 中国特色社会主义是历史和人民的选择 重点</a></li>
+  <li><a href="#s83458395">2. 中国特色社会主义新时代的科学内涵 必考</a></li>
+  <li><a href="#s77785023">3. 新时代伟大变革及其里程碑意义 必考</a></li>
+  <li><a href="#s46690214">4. 全面贯彻党的基本理论、基本路线、基本方略 重点</a></li>
+  <li><a href="#s41418010">5. 统筹推进"五位一体"总体布局和协调推进"四个全面"战略布局 重点</a></li>
+<li><a href="#s18985153">第二章 以中国式现代化全面推进中华民族伟大复兴</a></li>
+  <li><a href="#s10836329">1. 中华民族伟大复兴中国梦的内涵 必考</a></li>
+  <li><a href="#s76619646">2. 全面建成小康社会的里程碑意义 重点</a></li>
+  <li><a href="#s33414165">3. 中国式现代化的中国特色 必考</a></li>
+  <li><a href="#s17831328">4. 中国式现代化的本质要求 必考</a></li>
+  <li><a href="#s63290378">5. 中国式现代化的重大原则 重点</a></li>
+  <li><a href="#s61017736">6. 推进中国式现代化需要正确处理的重大关系 重点</a></li>
+<li><a href="#s80461942">第三章 坚持党的全面领导</a></li>
+  <li><a href="#s82817688">1. 中国共产党领导是中国特色社会主义最本质的特征 必考</a></li>
+  <li><a href="#s80848247">2. 党是最高政治领导力量 重点</a></li>
+  <li><a href="#s38677336">3. 党的领导是全面的、系统的、整体的 必考</a></li>
+  <li><a href="#s81841238">4. 维护党中央权威和集中统一领导 重点</a></li>
+  <li><a href="#s52938378">5. 党的领导制度是我国的根本领导制度 重点</a></li>
+<li><a href="#s36658734">第四章 坚持以人民为中心</a></li>
+  <li><a href="#s84285578">1. "江山就是人民，人民就是江山"的深刻内涵 必考</a></li>
+  <li><a href="#s46734690">2. 坚持人民至上的实践要求 重点</a></li>
+  <li><a href="#s20893016">3. 扎实推动全体人民共同富裕 重点</a></li>
+<li><a href="#s83496629">第五章 全面深化改革开放</a></li>
+  <li><a href="#s66143212">1. 改革开放是决定当代中国前途命运的关键一招 必考</a></li>
+  <li><a href="#s85184806">2. 坚持全面深化改革开放的正确方向 重点</a></li>
+  <li><a href="#s73591100">3. 全面深化改革总目标 必考</a></li>
+  <li><a href="#s37873415">4. 全面深化改革开放的正确方法论 重点</a></li>
+<li><a href="#s32165189">第六章 推动高质量发展</a></li>
+  <li><a href="#s24319518">1. 新发展理念的科学内涵和实践要求 必考</a></li>
+  <li><a href="#s24286969">2. 高质量发展的深刻内涵和重大意义 重点</a></li>
+  <li><a href="#s31030218">3. 社会主义基本经济制度 重点</a></li>
+  <li><a href="#s20640338">4. "两个毫不动摇" 高频</a></li>
+  <li><a href="#s61699054">5. 构建新发展格局 重点</a></li>
+<li><a href="#s68617191">第七章 社会主义现代化建设的教育、科技、人才战略</a></li>
+  <li><a href="#s22256414">1. 教育、科技、人才的内在逻辑 必考</a></li>
+  <li><a href="#s57170428">2. 教育是国之大计、党之大计 重点</a></li>
+  <li><a href="#s44341312">3. 科技自立自强 重点</a></li>
+  <li><a href="#s71841153">4. 人才是实现民族振兴、赢得国际竞争主动的战略资源 重点</a></li>
+<li><a href="#s25528178">第八章 发展全过程人民民主</a></li>
+  <li><a href="#s56990121">1. 坚定不移走中国特色社会主义政治发展道路 重点</a></li>
+  <li><a href="#s12481860">2. 全过程人民民主 必考</a></li>
+  <li><a href="#s59616480">3. 人民当家作主制度体系 重点</a></li>
+  <li><a href="#s63359705">4. 巩固和发展新时代爱国统一战线 重点</a></li>
+<li><a href="#s81092239">第九章 全面依法治国</a></li>
+  <li><a href="#s33897737">1. 全面依法治国的重大意义 重点</a></li>
+  <li><a href="#s29394994">2. 中国特色社会主义法治道路 必考</a></li>
+  <li><a href="#s68941531">3. "法制"与"法治"的区别 必考</a></li>
+  <li><a href="#s36706080">4. 中国特色社会主义法治体系 重点</a></li>
+  <li><a href="#s58370513">5. 法治中国建设的主要任务 重点</a></li>
+  <li><a href="#s64820391">6. 法律对道德的导向作用 高频</a></li>
+<li><a href="#s91033902">第十章 建设社会主义文化强国</a></li>
+  <li><a href="#s33190213">1. 文化自信 必考</a></li>
+  <li><a href="#s21552990">2. 坚持马克思主义在意识形态领域指导地位的根本制度 重点</a></li>
+  <li><a href="#s25861689">3. 培育和践行社会主义核心价值观 重点</a></li>
+  <li><a href="#s23357151">4. 中华文明的突出特性 重点</a></li>
+  <li><a href="#s14824754">5. 中华优秀传统文化的创造性转化、创新性发展 重点</a></li>
+<li><a href="#s40814319">第十一章 以保障和改善民生为重点加强社会建设</a></li>
+  <li><a href="#s44978870">1. 在发展中增进民生福祉 重点</a></li>
+  <li><a href="#s51473947">2. 提高人民生活品质的主要着力点 重点</a></li>
+  <li><a href="#s88532083">3. 加强和创新社会治理 重点</a></li>
+<li><a href="#s51663970">第十二章 建设社会主义生态文明</a></li>
+  <li><a href="#s77861579">1. 绿水青山就是金山银山 必考</a></li>
+  <li><a href="#s22070091">2. "生态兴则文明兴" 重点</a></li>
+  <li><a href="#s45190828">3. 建设美丽中国的主要任务 重点</a></li>
+  <li><a href="#s80442026">4. 全球环境治理的中国方案 重点</a></li>
+<li><a href="#s13738636">第十三章 全面贯彻落实总体国家安全观</a></li>
+  <li><a href="#s39156892">1. 国家安全是民族复兴的根基 重点</a></li>
+  <li><a href="#s58139033">2. 总体国家安全观的"五大要素" 必考</a></li>
+  <li><a href="#s49709966">3. 总体国家安全观的关键是"总体" 重点</a></li>
+<li><a href="#s65205611">第十四章 建设巩固国防和强大人民军队</a></li>
+  <li><a href="#s35649704">党在新时代的强军目标 必考</a></li>
+<li><a href="#s39369916">第十五章 坚持"一国两制"和推进祖国完全统一</a></li>
+  <li><a href="#s46245604">1. "一国两制"的科学内涵 必考</a></li>
+  <li><a href="#s53106772">2. 准确把握"一国"和"两制"的关系 必考</a></li>
+  <li><a href="#s31502679">3. "一国两制"的重大意义 重点</a></li>
+<li><a href="#s37755017">第十六章 中国特色大国外交和推动构建人类命运共同体</a></li>
+  <li><a href="#s22064012">1. 当今世界正经历百年未有之大变局 重点</a></li>
+  <li><a href="#s79622609">2. 全面推进中国特色大国外交的原则和布局 重点</a></li>
+  <li><a href="#s42903603">3. 新型国际关系"新"在何处？ 必考</a></li>
+  <li><a href="#s73042533">4. 推动构建人类命运共同体 必考</a></li>
+  <li><a href="#s50228958">5. 全人类共同价值 vs 西方"普世价值" 必考</a></li>
+<li><a href="#s89902929">第十七章 全面从严治党</a></li>
+  <li><a href="#s14617128">1. 全面从严治党是新时代党的建设的鲜明主题 重点</a></li>
+  <li><a href="#s53525717">2. 以党的政治建设统领党的建设各项工作 重点</a></li>
+  <li><a href="#s41563949">3. 反腐败斗争取得压倒性胜利并全面巩固 重点</a></li>
+  <li><a href="#s23282869">4. 党的自我革命——跳出历史周期率的第二个答案 必考</a></li>
+<li><a href="#s38190237">附：2026毛中特教学基本问题</a></li>
+  <li><a href="#s60251127">导论</a></li>
+  <li><a href="#s12824173">第一~四章（毛泽东思想）</a></li>
+  <li><a href="#s38507512">第五~八章（中国特色社会主义理论体系）</a></li>
+</ul>
+</div>
+
+<h2 id="s60251127">导论</h2>
+<p><span class="kp">习近平新时代中国特色社会主义思想</span>是当代中国马克思主义、二十一世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化时代化新的飞跃。</p>
+
+<h3 id="s67418539">一、习近平新时代中国特色社会主义思想的创立背景 <span class="tag-must">必考</span></h3>
+<p><strong>五个创立背景：</strong></p>
+<ol>
+<li><span class="kp">"两个大局"同步交织、相互激荡</span><span class="exp">——中华民族伟大复兴战略全局和世界百年未有之大变局</span></li>
+<li><span class="kp">中国式现代化全面推进拓展</span><span class="exp">——在理论和实践上实现创新突破</span></li>
+<li><span class="kp">科学社会主义在21世纪的中国焕发新的蓬勃生机</span></li>
+<li><span class="kp">中国共产党自我革命开辟新的境界</span></li>
+<li><span class="kp">习近平是习近平新时代中国特色社会主义思想的创立者</span></li>
+</ol>
+
+<h3 id="s74996579">二、是"两个结合"的重大成果 <span class="tag-must">必考</span></h3>
+<p><strong>如何理解"两个结合"的根本途径？</strong></p>
+<p>①把<span class="kp">马克思主义基本原理同新时代中国具体实际</span>结合起来，用鲜活丰富的当代中国实践来推动马克思主义发展，以一系列新理念新思想新战略回答新时代党和国家发展面临的一系列重大理论和现实问题。</p>
+<p>②融会贯通<span class="kp">马克思主义的思想精髓与中华优秀传统文化的精神特质</span>，把中华优秀传统文化作为发展马克思主义的丰厚滋养，以马克思主义立场观点方法推进中华优秀传统文化创造性转化、创新性发展，使之成为治国理政的重要思想文化资源。</p>
+<blockquote>易错：两个结合不是简单的"拼接"，而是使马克思主义这个魂脉和中华优秀传统文化这个根脉内在贯通、相互成就。</blockquote>
+
+<h3 id="s67334592">三、科学体系——回答的重大时代课题 <span class="tag-must">必考</span></h3>
+<p>习近平新时代中国特色社会主义思想从理论和实践的结合上科学回答了<span class="kp">三个重大时代课题</span>：</p>
+<ol>
+<li>新时代坚持和发展<span class="kp">什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义</span></li>
+<li>建设<span class="kp">什么样的社会主义现代化强国、怎样建设社会主义现代化强国</span></li>
+<li>建设<span class="kp">什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党</span></li>
+</ol>
+<p>以崭新的思想内容丰富发展了马克思主义，形成了完整的科学体系。</p>
+
+<h3 id="s53357370">四、"十个明确"——理论大厦的主体 <span class="tag-key">重点</span></h3>
+<p>如果把习近平新时代中国特色社会主义思想比作一座理论大厦，"十个明确"就是支撑整座大厦的主体部分：</p>
+<table>
+<tr><th>维度</th><th>核心内容</th></tr>
+<tr><td>领导力量</td><td>中国共产党是最高政治领导力量</td></tr>
+<tr><td>目标任务</td><td>中华民族伟大复兴</td></tr>
+<tr><td>发展理念</td><td>以人民为中心解决主要矛盾</td></tr>
+<tr><td>发展布局</td><td>"五位一体"总体布局、"四个全面"战略布局</td></tr>
+<tr><td>发展动力</td><td>全面深化改革</td></tr>
+<tr><td>治国方略</td><td>全面依法治国</td></tr>
+<tr><td>战略重点</td><td>发展中国特色社会主义经济</td></tr>
+<tr><td>战略保证</td><td>建设一流军队</td></tr>
+<tr><td>外部条件</td><td>构建人类命运共同体</td></tr>
+<tr><td>政治保证</td><td>全面从严治党</td></tr>
+</table>
+
+<h3 id="s40502560">五、"十四个坚持"——基本方略 <span class="tag-key">重点</span></h3>
+<p><span class="kp">"十四个坚持"</span>是新时代坚持和发展中国特色社会主义的基本方略，是落实习近平新时代中国特色社会主义思想的实践要求：</p>
+<ol>
+<li>坚持党对一切工作的领导</li><li>坚持以人民为中心</li><li>坚持全面深化改革</li>
+<li>坚持新发展理念</li><li>坚持人民当家作主</li><li>坚持全面依法治国</li>
+<li>坚持社会主义核心价值体系</li><li>坚持在发展中保障和改善民生</li>
+<li>坚持人与自然和谐共生</li><li>坚持总体国家安全观</li>
+<li>坚持党对人民军队的绝对领导</li><li>坚持"一国两制"和推进祖国统一</li>
+<li>坚持推动构建人类命运共同体</li><li>坚持全面从严治党</li>
+</ol>
+
+<h3 id="s20358644">六、"十三个方面成就" <span class="tag-freq">高频</span></h3>
+<p>涵盖：坚持党的全面领导、全面从严治党、经济建设、全面深化改革开放、政治建设、全面依法治国、文化建设、社会建设、生态文明建设、国防和军队建设、维护国家安全、坚持"一国两制"和推进祖国统一、外交工作。</p>
+
+<h3 id="s41386340">七、"六个必须坚持"——世界观和方法论 <span class="tag-must">必考</span></h3>
+<ol>
+<li><span class="kp">坚持人民至上</span></li>
+<li><span class="kp">坚持自信自立</span></li>
+<li><span class="kp">坚持守正创新</span></li>
+<li><span class="kp">坚持问题导向</span></li>
+<li><span class="kp">坚持系统观念</span></li>
+<li><span class="kp">坚持胸怀天下</span></li>
+</ol>
+
+<h3 id="s85401317">八、历史地位 <span class="tag-must">必考</span></h3>
+<p><strong>（1）当代中国马克思主义、二十一世纪马克思主义：</strong>这一思想不断推进马克思主义中国化时代化，对马克思主义哲学、政治经济学、科学社会主义，对共产党执政规律、社会主义建设规律、人类社会发展规律，都提出了许多标志性引领性的新思想新观点新论断，为丰富发展马克思主义作出了原创性贡献。</p>
+<p><strong>（2）中华文化和中国精神的时代精华：</strong>使马克思主义这个魂脉和中华优秀传统文化这个根脉内在贯通、相互成就，是中华民族的文化主体性最有力的体现。</p>
+<p>汲取中华优秀传统文化所蕴含的丰富哲学思想、人文精神、道德理念和政治智慧，有效激活了中华优秀传统文化的生命力，实现了中华优秀传统文化的创造性转化、创新性发展。</p>
+<p>大力弘扬以爱国主义为核心的民族精神和以改革创新为核心的时代精神，深刻阐发了以伟大建党精神为源头的中国共产党人的精神谱系。</p>
+<p><strong>（3）马克思主义中国化时代化新的飞跃：</strong>中国共产党百年史就是理论创新史。百年来马克思主义中国化产生了三大飞跃：</p>
+<ul>
+<li><span class="kp">第一次飞跃</span>：毛泽东思想（关于中国革命和建设）</li>
+<li><span class="kp">第二次飞跃</span>：中国特色社会主义理论体系（邓小平理论、"三个代表"重要思想、科学发展观）</li>
+<li><span class="kp">新的飞跃</span>：习近平新时代中国特色社会主义思想</li>
+</ul>
+
+<h3 id="s70738688">九、"两个确立"的决定性意义 <span class="tag-must">必考</span></h3>
+<p><span class="kp">确立习近平同志党中央的核心、全党的核心地位；确立习近平新时代中国特色社会主义思想的指导地位。</span></p>
+<p>反映了全党全军全国各族人民共同心愿，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。</p>
+<blockquote>易错："两个确立"是推动新时代党和国家事业取得历史性成就、发生历史性变革的根本原因，是实现新时代新征程各项目标任务的根本保证。</blockquote>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_导论.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s60074123">第一章 新时代坚持和发展中国特色社会主义</h2>
+
+<h3 id="s31627145">1. 中国特色社会主义是历史和人民的选择 <span class="tag-key">重点</span></h3>
+<p>中国特色社会主义具有深厚的历史渊源和广泛的现实基础，从中华文明5000多年传承发展、世界社会主义500多年波澜壮阔历程、近代以来中华民族由衰到盛180多年历史进程、中国共产党100多年实践探索、新中国成立70多年持续实践、改革开放40多年伟大实践中走来。</p>
+
+<h3 id="s83458395">2. 中国特色社会主义新时代的科学内涵 <span class="tag-must">必考</span></h3>
+<p><span class="kp">五个维度：</span></p>
+<ol>
+<li><span class="kp">历史脉络</span>：承前启后、继往开来、在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代</li>
+<li><span class="kp">实践主题</span>：决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代</li>
+<li><span class="kp">人民性</span>：全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代</li>
+<li><span class="kp">民族性</span>：全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代</li>
+<li><span class="kp">世界性</span>：我国不断为人类作出更大贡献的时代</li>
+</ol>
+
+<h3 id="s77785023">3. 新时代伟大变革及其里程碑意义 <span class="tag-must">必考</span></h3>
+<p>新时代十年的伟大变革，在<span class="kp">党史、新中国史、改革开放史、社会主义发展史、中华民族发展史</span>上具有里程碑意义：</p>
+<ol>
+<li>中国共产党在革命性锻造中更加坚强有力</li>
+<li>我国综合国力显著提升，中国式现代化成功推进和拓展</li>
+<li>全面深化改革，中国特色社会主义制度更加成熟更加定型</li>
+<li>中国特色社会主义成为世界社会主义事业发展的中流砥柱</li>
+<li>中华民族伟大复兴有了更坚实的物质基础、更完善的制度保证、更主动的精神力量，进入了不可逆转的历史进程</li>
+</ol>
+
+<h3 id="s46690214">4. 全面贯彻党的基本理论、基本路线、基本方略 <span class="tag-key">重点</span></h3>
+<p><strong>党的基本理论：</strong>坚持和发展中国特色社会主义的行动指南。</p>
+<p><strong>党的基本路线（十三大提出）：</strong>领导和团结全国各族人民，以经济建设为中心，坚持四项基本原则，坚持改革开放，自力更生，艰苦创业，为把我国建设成为富强民主文明和谐美丽的社会主义现代化强国而奋斗。</p>
+<p><strong>基本方略：</strong>以"十四个坚持"为主要内容。</p>
+
+<h3 id="s41418010">5. 统筹推进"五位一体"总体布局和协调推进"四个全面"战略布局 <span class="tag-key">重点</span></h3>
+<p><strong>"五位一体"总体布局：</strong>经济建设（中心）、政治建设（保障）、文化建设（灵魂）、社会建设（条件）、生态文明建设（基础）。</p>
+<p><strong>"四个全面"战略布局：</strong>全面建设社会主义现代化国家（战略目标，居于引领地位）＋三大战略举措：全面深化改革、全面依法治国、全面从严治党。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第一章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s18985153">第二章 以中国式现代化全面推进中华民族伟大复兴</h2>
+
+<h3 id="s10836329">1. 中华民族伟大复兴中国梦的内涵 <span class="tag-must">必考</span></h3>
+<p><span class="kp">国家富强、民族振兴、人民幸福。</span></p>
+
+<h3 id="s76619646">2. 全面建成小康社会的里程碑意义 <span class="tag-key">重点</span></h3>
+<ol>
+<li>兑现了党向人民、向历史作出的庄严承诺</li>
+<li>标志着第一个百年奋斗目标胜利实现，中华民族实现了从大幅落后于时代到大踏步赶上时代的新跨越</li>
+<li>极大彰显了中国特色社会主义制度的优势</li>
+</ol>
+
+<h3 id="s33414165">3. 中国式现代化的中国特色 <span class="tag-must">必考</span></h3>
+<ol>
+<li><span class="kp">人口规模巨大</span>的现代化</li>
+<li><span class="kp">全体人民共同富裕</span>的现代化</li>
+<li><span class="kp">物质文明和精神文明相协调</span>的现代化</li>
+<li><span class="kp">人与自然和谐共生</span>的现代化</li>
+<li><span class="kp">走和平发展道路</span>的现代化</li>
+</ol>
+
+<h3 id="s17831328">4. 中国式现代化的本质要求 <span class="tag-must">必考</span></h3>
+<p>坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态。</p>
+
+<h3 id="s63290378">5. 中国式现代化的重大原则 <span class="tag-key">重点</span></h3>
+<ol>
+<li>坚持加强党的全面领导</li>
+<li>坚持中国特色社会主义道路</li>
+<li>坚持以人民为中心的发展思想</li>
+<li>坚持深化改革开放</li>
+<li>坚持发扬斗争精神</li>
+</ol>
+
+<h3 id="s61017736">6. 推进中国式现代化需要正确处理的重大关系 <span class="tag-key">重点</span></h3>
+<table>
+<tr><th>关系</th><th>要点</th></tr>
+<tr><td>顶层设计与实践探索</td><td>深刻洞察世界发展大势，制定好规划和政策体系</td></tr>
+<tr><td>战略与策略</td><td>增强战略前瞻性全局性稳定性，把原则性和灵活性结合</td></tr>
+<tr><td>守正与创新</td><td>毫不动摇坚持方向，把创新摆在国家发展全局突出位置</td></tr>
+<tr><td>效率与公平</td><td>创造更高效率，更有效维护社会公平</td></tr>
+<tr><td>活力与秩序</td><td>激发创新潜能，健全国家安全体系</td></tr>
+<tr><td>自立自强与对外开放</td><td>把发展命运掌握在自己手中，坚定扩大对外开放</td></tr>
+</table>
+<blockquote>易错：中国式现代化创造了人类文明新形态，区别于西方以资本为中心的现代化模式。</blockquote>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第二章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s80461942">第三章 坚持党的全面领导</h2>
+
+<h3 id="s82817688">1. 中国共产党领导是中国特色社会主义最本质的特征 <span class="tag-must">必考</span></h3>
+<p>（1）<span class="kp">中国最大的国情就是中国共产党的领导</span></p>
+<p>（2）<span class="kp">中国共产党领导是中国特色社会主义制度的最大优势</span></p>
+<p>（3）加强党的全面领导为新时代党和国家事业发展提供了坚强保证</p>
+
+<h3 id="s80848247">2. 党是最高政治领导力量 <span class="tag-key">重点</span></h3>
+<p>中国共产党是最高政治领导力量，是中国特色社会主义事业的领导核心。</p>
+
+<h3 id="s38677336">3. 党的领导是全面的、系统的、整体的 <span class="tag-must">必考</span></h3>
+<p><strong>全面的：</strong>涵盖领导对象、领导内容、领导过程、领导方式</p>
+<p><strong>系统的：</strong>把党的领导系统贯穿到国家政权的机构、体制、制度等的设计、安排、运行之中</p>
+<p><strong>整体的：</strong>党要完整发挥领导功能，党中央作出的决策部署，党的组织、宣传、统战、政法等部门要贯彻落实，人大、政府、政协、监委、法院、检察院、军队的党组织要贯彻落实</p>
+
+<h3 id="s81841238">4. 维护党中央权威和集中统一领导 <span class="tag-key">重点</span></h3>
+<p><strong>意义：</strong>党中央集中统一领导是党的领导的最高原则，是党保持团结统一和强大战斗力、不断取得胜利的关键所在。</p>
+<p><strong>实践要求：</strong>必须坚决贯彻党的理论、路线方针政策和党中央决策部署；最关键的是坚决维护习近平同志党中央的核心、全党的核心地位。</p>
+
+<h3 id="s52938378">5. 党的领导制度是我国的根本领导制度 <span class="tag-key">重点</span></h3>
+<p>在中国特色社会主义制度体系中，具有统领地位的是党的领导制度。包括：不忘初心、牢记使命的制度；维护党中央权威和集中统一领导的各项制度；党的全面领导制度；为人民执政、靠人民执政各项制度；提高党的执政能力和领导水平制度；全面从严治党制度。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第三章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s36658734">第四章 坚持以人民为中心</h2>
+
+<h3 id="s84285578">1. "江山就是人民，人民就是江山"的深刻内涵 <span class="tag-must">必考</span></h3>
+<ol>
+<li><span class="kp">人民是历史的创造者，是真正的英雄</span></li>
+<li><span class="kp">打江山、守江山，守的是人民的心</span></li>
+<li><span class="kp">人民立场是中国共产党的根本政治立场</span></li>
+</ol>
+
+<h3 id="s46734690">2. 坚持人民至上的实践要求 <span class="tag-key">重点</span></h3>
+<ol>
+<li>人民对美好生活的向往就是党的奋斗目标</li>
+<li>党依靠人民创造历史伟业</li>
+<li>人民是党的工作的最高裁决者和最终评判者</li>
+</ol>
+
+<h3 id="s20893016">3. 扎实推动全体人民共同富裕 <span class="tag-key">重点</span></h3>
+<p><strong>原则：</strong>鼓励勤劳创新致富、坚持基本经济制度、尽力而为量力而行、坚持循序渐进。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第四章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s83496629">第五章 全面深化改革开放</h2>
+
+<h3 id="s66143212">1. 改革开放是决定当代中国前途命运的关键一招 <span class="tag-must">必考</span></h3>
+<p>新时代全面深化改革开放，就其艰巨性、复杂性和系统性来说是一场深刻的革命：思想理论的深刻变革；改革组织方式的深刻变革；国家制度和治理体系的深刻变革；人民广泛参与的深刻变革。</p>
+
+<h3 id="s85184806">2. 坚持全面深化改革开放的正确方向 <span class="tag-key">重点</span></h3>
+<p>必须坚持和改善党的全面领导、坚持和完善中国特色社会主义制度；必须坚持以人民为中心；必须有利于进一步解放思想、解放和发展社会生产力、解放和增进社会活力。</p>
+
+<h3 id="s73591100">3. 全面深化改革总目标 <span class="tag-must">必考</span></h3>
+<p>①<span class="kp">完善和发展中国特色社会主义制度</span>——规定了改革的根本方向</p>
+<p>②<span class="kp">推进国家治理体系和治理能力现代化</span>——明确了改革的鲜明指向和时代要求</p>
+
+<h3 id="s37873415">4. 全面深化改革开放的正确方法论 <span class="tag-key">重点</span></h3>
+<ol>
+<li>增强全面深化改革的系统性、整体性、协同性</li>
+<li>加强顶层设计和摸着石头过河相结合</li>
+<li>统筹改革、发展和稳定</li>
+<li>胆子要大，步子要稳</li>
+<li>坚持重大改革于法有据</li>
+</ol>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第五章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s32165189">第六章 推动高质量发展</h2>
+
+<h3 id="s24319518">1. 新发展理念的科学内涵和实践要求 <span class="tag-must">必考</span></h3>
+<table>
+<tr><th>理念</th><th>解决的问题</th></tr>
+<tr><td><span class="kp">创新</span></td><td>发展动力问题</td></tr>
+<tr><td><span class="kp">协调</span></td><td>发展不平衡问题</td></tr>
+<tr><td><span class="kp">绿色</span></td><td>人与自然和谐共生问题</td></tr>
+<tr><td><span class="kp">开放</span></td><td>发展内外联动问题</td></tr>
+<tr><td><span class="kp">共享</span></td><td>社会公平正义问题</td></tr>
+</table>
+
+<h3 id="s24286969">2. 高质量发展的深刻内涵和重大意义 <span class="tag-key">重点</span></h3>
+<p><strong>内涵：</strong>能够很好满足人民日益增长的美好生活需要的发展，是体现新发展理念的发展，是创新成为第一动力、协调成为内生特点、绿色成为普遍形态、开放成为必由之路、共享成为根本目的的发展。</p>
+<p><strong>意义：</strong>为全面建设社会主义现代化国家提供更为坚实的物质基础；不断满足人民对美好生活需要的重要保证；维护国家长治久安的必然要求。</p>
+
+<h3 id="s31030218">3. 社会主义基本经济制度 <span class="tag-key">重点</span></h3>
+<p>公有制为主体、多种所有制经济共同发展；按劳分配为主体、多种分配方式并存；社会主义市场经济体制。</p>
+
+<h3 id="s20640338">4. "两个毫不动摇" <span class="tag-freq">高频</span></h3>
+<p>毫不动摇巩固和发展公有制经济，毫不动摇鼓励、支持、引导非公有制经济发展。</p>
+
+<h3 id="s61699054">5. 构建新发展格局 <span class="tag-key">重点</span></h3>
+<p><span class="kp">以国内大循环为主体、国内国际双循环相互促进</span>的新发展格局。必须：具备强大的国内经济循环体系和稳固的基本盘；发挥比较优势，以国内循环吸引全球资源要素；保证经济循环的畅通无阻。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第六章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s68617191">第七章 社会主义现代化建设的教育、科技、人才战略</h2>
+
+<h3 id="s22256414">1. 教育、科技、人才的内在逻辑 <span class="tag-must">必考</span></h3>
+<table>
+<tr><td><span class="kp">教育</span></td><td>全面建设社会主义现代化国家的坚实基础</td></tr>
+<tr><td><span class="kp">科技</span></td><td>全面建设社会主义现代化国家的强大动力</td></tr>
+<tr><td><span class="kp">人才</span></td><td>全面建设社会主义现代化国家的有力支撑</td></tr>
+</table>
+
+<h3 id="s57170428">2. 教育是国之大计、党之大计 <span class="tag-key">重点</span></h3>
+<p>对提高人民综合素质、促进人的全面发展、增强中华民族创新创造活力、实现中华民族伟大复兴具有决定性意义。</p>
+
+<h3 id="s44341312">3. 科技自立自强 <span class="tag-key">重点</span></h3>
+<p>是国家强盛和民族复兴的战略基石；是应对风险挑战和维护国家利益的必然选择；是构建新发展格局、推动高质量发展、满足人民美好生活需要的内在要求。</p>
+
+<h3 id="s71841153">4. 人才是实现民族振兴、赢得国际竞争主动的战略资源 <span class="tag-key">重点</span></h3>
+<p>加快人才队伍建设是推动国家发展、实现民族复兴的必然要求。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第七章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s25528178">第八章 发展全过程人民民主</h2>
+
+<h3 id="s56990121">1. 坚定不移走中国特色社会主义政治发展道路 <span class="tag-key">重点</span></h3>
+<p>必须坚持党的领导、人民当家作主、依法治国的有机统一；必须积极稳妥推进政治体制改革；必须保持政治定力。</p>
+
+<h3 id="s12481860">2. 全过程人民民主 <span class="tag-must">必考</span></h3>
+<p><strong>全过程人民民主是社会主义民主政治的本质属性。</strong></p>
+<p><strong>（1）四大关系：</strong></p>
+<ul>
+<li>过程民主和成果民主相辅相成</li>
+<li>程序民主和实质民主有机结合</li>
+<li>直接民主和间接民主相互配合</li>
+<li>人民民主和国家意志有机统一</li>
+</ul>
+<p><strong>（2）全链条、全方位、全覆盖：</strong></p>
+<ul>
+<li><span class="kp">全链条</span>：民主选举、民主协商、民主决策、民主管理、民主监督五个环节环环相扣</li>
+<li><span class="kp">全方位</span>：层级全方位（中央、地方、基层）+ 形式全方位（选举民主、协商民主、基层民主）+ 组织全方位</li>
+<li><span class="kp">全覆盖</span>：全体人民既参与国家事务管理，又参与经济文化事业和社会事务管理</li>
+</ul>
+<p><strong>（3）最广泛、最真实、最管用的民主</strong></p>
+
+<h3 id="s59616480">3. 人民当家作主制度体系 <span class="tag-key">重点</span></h3>
+<ul>
+<li><span class="kp">根本政治制度</span>：人民代表大会制度</li>
+<li><span class="kp">基本政治制度</span>：中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度</li>
+</ul>
+
+<h3 id="s63359705">4. 巩固和发展新时代爱国统一战线 <span class="tag-key">重点</span></h3>
+<p>统一战线是凝聚人心、汇聚力量的强大法宝。统战工作的本质要求是大团结大联合，解决的就是人心和力量问题。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第八章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s81092239">第九章 全面依法治国</h2>
+
+<h3 id="s33897737">1. 全面依法治国的重大意义 <span class="tag-key">重点</span></h3>
+<p>是国家治理的一场深刻革命；是解决党和国家事业发展面临的重大问题、促进社会公平正义、确保党和国家长治久安的根本要求。</p>
+
+<h3 id="s29394994">2. 中国特色社会主义法治道路 <span class="tag-must">必考</span></h3>
+<p><strong>核心要义：</strong>党的领导是社会主义法治最根本的保证；中国特色社会主义制度是全面依法治国的根本制度保障；中国特色社会主义法治理论是全面依法治国的行动指南。</p>
+<p><strong>基本原则：</strong>坚持党的领导（法治之魂）；坚持人民主体地位；坚持法律面前人人平等；坚持依法治国和以德治国相结合；坚持从中国实际出发。</p>
+
+<h3 id="s68941531">3. "法制"与"法治"的区别 <span class="tag-must">必考</span></h3>
+<table>
+<tr><th>区别</th><th>法制</th><th>法治</th></tr>
+<tr><td>侧重点</td><td>以立法为中心，静态的</td><td>既重视立法又重视执法，动态的</td></tr>
+<tr><td>历史性</td><td>任何历史阶段都存在</td><td>近代以来产物，以市场经济为基础、民主为政治基础</td></tr>
+<tr><td>价值观</td><td>没有价值观要求</td><td>追求社会公平正义，保障人权</td></tr>
+<tr><td>权力观</td><td>服务于权力</td><td>能够约束公权力</td></tr>
+</table>
+
+<h3 id="s36706080">4. 中国特色社会主义法治体系 <span class="tag-key">重点</span></h3>
+<p>完备的法律规范体系；高效的法治实施体系；严密的法治监督体系；有力的法治保障体系；完善的党内法规体系。</p>
+
+<h3 id="s58370513">5. 法治中国建设的主要任务 <span class="tag-key">重点</span></h3>
+<p>完善以宪法为核心的中国特色社会主义法律体系；扎实推进依法行政；严格公正司法；加快建设法治社会。</p>
+
+<h3 id="s64820391">6. 法律对道德的导向作用 <span class="tag-freq">高频</span></h3>
+<p>坚持<span class="kp">依法治国和以德治国相结合</span>，法律通过对道德原则的确认和保障，发挥对道德的导向作用：</p>
+<ul>
+<li>法律<span class="kp">助推个人品德养成</span>（如民法典第7条诚信原则：民事主体应当遵循诚信原则，秉持诚实，恪守承诺）</li>
+<li>法律<span class="kp">助推社会公德水平提升</span>（如民法典第8条公序良俗原则：不得违背公序良俗；第184条好人免责条款：自愿实施紧急救助造成受助人损害的，救助人不承担民事责任）</li>
+<li>法律<span class="kp">为弘扬美德提供保障</span>（以国家强制力确保道德底线，引导向上向善）</li>
+</ul>
+<p><strong>⚠️ 易错：</strong>法律是道德的保障和助推器，但不能"决定"道德传承效果。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第九章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s91033902">第十章 建设社会主义文化强国</h2>
+
+<h3 id="s33190213">1. 文化自信 <span class="tag-must">必考</span></h3>
+<p>文化自信是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。</p>
+<ul>
+<li>中华优秀传统文化是坚定文化自信的深厚基础</li>
+<li>革命文化和社会主义先进文化是坚定文化自信的坚强基石</li>
+<li>中国特色社会主义伟大实践是坚定文化自信的现实基础</li>
+</ul>
+
+<h3 id="s21552990">2. 坚持马克思主义在意识形态领域指导地位的根本制度 <span class="tag-key">重点</span></h3>
+<p>是恪守党的本质属性、巩固党的团结统一的必然要求；坚持正确发展道路、实现国家长治久安的必然要求；筑牢全体人民共同思想基础的必然要求；保证我国文化建设正确方向的必然要求。</p>
+
+<h3 id="s25861689">3. 培育和践行社会主义核心价值观 <span class="tag-key">重点</span></h3>
+<p>使核心价值观的影响像空气一样无所不在、无时不有；注重区分层次、突出重点，抓好重点人群。</p>
+
+<h3 id="s23357151">4. 中华文明的突出特性 <span class="tag-key">重点</span></h3>
+<p>连续性、创新性、统一性、包容性、和平性——五大特性，是中华民族生生不息的精神之源。</p>
+
+<h3 id="s14824754">5. 中华优秀传统文化的创造性转化、创新性发展 <span class="tag-key">重点</span></h3>
+<p>从中华优秀传统文化中寻找源头活水；传承弘扬中华优秀传统文化（讲仁爱、重民本、守诚信、崇正义、尚和合、求大同）；传统文化与现代文化相融合。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s40814319">第十一章 以保障和改善民生为重点加强社会建设</h2>
+
+<h3 id="s44978870">1. 在发展中增进民生福祉 <span class="tag-key">重点</span></h3>
+<p><strong>重要前提：</strong>正确把握民生和发展的关系——发展是解决民生问题的"总钥匙"。</p>
+<p><strong>工作思路：</strong>坚守底线、突出重点、完善制度、引导预期。</p>
+<p><strong>重要方针：</strong>尽力而为、量力而行。</p>
+<p><strong>重要原则：</strong>人人尽责，人人享有。</p>
+
+<h3 id="s51473947">2. 提高人民生活品质的主要着力点 <span class="tag-key">重点</span></h3>
+<p>完善分配制度；实施就业优先战略；健全社会保障体系；推进健康中国建设。</p>
+
+<h3 id="s88532083">3. 加强和创新社会治理 <span class="tag-key">重点</span></h3>
+<p>坚持系统治理、依法治理、综合治理、源头治理。坚持共建共治共享。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十一章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s51663970">第十二章 建设社会主义生态文明</h2>
+
+<h3 id="s77861579">1. 绿水青山就是金山银山 <span class="tag-must">必考</span></h3>
+<p>阐明了经济发展与生态环境保护之间的关系，揭示了<span class="kp">保护生态环境就是保护生产力、改善生态环境就是发展生产力</span>的道理。绿水青山既是自然财富、生态财富，更是社会财富、经济财富。</p>
+
+<h3 id="s22070091">2. "生态兴则文明兴" <span class="tag-key">重点</span></h3>
+<p>生态文明建设是关系中华民族永续发展的根本大计。</p>
+
+<h3 id="s45190828">3. 建设美丽中国的主要任务 <span class="tag-key">重点</span></h3>
+<p>加快发展方式绿色转型；坚持山水林田湖草沙一体化保护和系统治理；用最严格制度最严密法治保护生态环境。</p>
+
+<h3 id="s80442026">4. 全球环境治理的中国方案 <span class="tag-key">重点</span></h3>
+<p>秉持人类命运共同体理念；积极参与全球气候治理；推进全球生物多样性治理；打造绿色"一带一路"。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十二章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s13738636">第十三章 全面贯彻落实总体国家安全观</h2>
+
+<h3 id="s39156892">1. 国家安全是民族复兴的根基 <span class="tag-key">重点</span></h3>
+<p>国家安全是指国家政权、主权、统一和领土完整、人民福祉、经济社会可持续发展和国家其他重大利益相对处于没有危险和不受内外威胁的状态，以及保障持续安全状态的能力。</p>
+<p>由大向强、将强未强之际往往是国家安全的高风险期。</p>
+
+<h3 id="s58139033">2. 总体国家安全观的"五大要素" <span class="tag-must">必考</span></h3>
+<ol>
+<li>以<span class="kp">人民安全</span>为宗旨</li>
+<li>以<span class="kp">政治安全</span>为根本</li>
+<li>以<span class="kp">经济安全</span>为基础</li>
+<li>以<span class="kp">军事、科技、文化、社会安全</span>为保障</li>
+<li>以<span class="kp">促进国际安全</span>为依托</li>
+</ol>
+
+<h3 id="s49709966">3. 总体国家安全观的关键是"总体" <span class="tag-key">重点</span></h3>
+<ul>
+<li><span class="kp">强调大安全理念</span></li>
+<li><span class="kp">强调科学统筹</span>：统筹外部安全和内部安全、国土安全和国民安全、传统安全和非传统安全、自身安全和共同安全、维护国家安全和塑造国家安全</li>
+<li><span class="kp">强调打总体战</span>：全社会全政府全体系全手段应对重大国家安全风险挑战</li>
+</ul>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十三章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s65205611">第十四章 建设巩固国防和强大人民军队</h2>
+
+<h3 id="s35649704">党在新时代的强军目标 <span class="tag-must">必考</span></h3>
+<p>建设一支<span class="kp">听党指挥、能打胜仗、作风优良</span>的人民军队，把人民军队建设成为<span class="kp">世界一流军队</span>。</p>
+<ul>
+<li>听党指挥——决定军队建设的政治方向</li>
+<li>能打胜仗——反映军队的根本职能和军队建设的根本指向</li>
+<li>作风优良——关系军队生死存亡</li>
+</ul>
+<p><strong>坚持党对人民军队的绝对领导</strong>是人民军队的建军之本、强军之魂。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十四章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s39369916">第十五章 坚持"一国两制"和推进祖国完全统一</h2>
+
+<h3 id="s46245604">1. "一国两制"的科学内涵 <span class="tag-must">必考</span></h3>
+<p>在统一的国家之内，国家主体实行社会主义制度，个别地区依法实行资本主义制度。以宪法和基本法为基础，保持香港、澳门原有的资本主义制度和生活方式不变，香港、澳门特别行政区享有高度自治权（行政管理权、立法权、独立的司法权和终审权）。</p>
+
+<h3 id="s53106772">2. 准确把握"一国"和"两制"的关系 <span class="tag-must">必考</span></h3>
+<p><span class="kp">"一国"是实行"两制"的前提和基础，"两制"从属和派生于"一国"，并统一于"一国"之内。</span></p>
+<p>"一国"是根，根深才能叶茂；"一国"是本，本固才能枝荣。</p>
+<p>维护国家主权、安全、发展利益是"一国两制"方针的最高原则。</p>
+
+<h3 id="s31502679">3. "一国两制"的重大意义 <span class="tag-key">重点</span></h3>
+<p>是中国共产党领导人民实现祖国和平统一的成功实践；是中华民族对人类政治文明的独特贡献，包含中华文化中的和合理念，体现尊重差异、求同存异的思维方式。</p>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十五章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s37755017">第十六章 中国特色大国外交和推动构建人类命运共同体</h2>
+
+<h3 id="s22064012">1. 当今世界正经历百年未有之大变局 <span class="tag-key">重点</span></h3>
+<ol>
+<li>国际力量对比深刻变化</li>
+<li>新一轮科技革命和产业变革深入发展</li>
+<li>国际体系和国际秩序深度调整</li>
+</ol>
+
+<h3 id="s79622609">2. 全面推进中国特色大国外交的原则和布局 <span class="tag-key">重点</span></h3>
+<p><strong>原则：</strong>走和平发展道路——坚定奉行独立自主的和平外交政策；既要通过维护世界和平发展自己，又要通过自身发展维护世界和平。</p>
+<p><strong>布局：</strong></p>
+<ul>
+<li>促进大国协调合作，构建和平共处、总体稳定、均衡发展的大国关系格局</li>
+<li>坚持亲诚惠容和"与邻为善、以邻为伴"周边外交方针</li>
+<li>秉承真实亲诚理念和正确义利观，加强同发展中国家团结合作</li>
+<li>秉持求同存异、相互尊重、互学互鉴理念，构建新型政党关系</li>
+</ul>
+
+<h3 id="s42903603">3. 新型国际关系"新"在何处？ <span class="tag-must">必考</span></h3>
+<p>"新"在<span class="kp">合作共赢</span>，强调把本国利益同各国共同利益结合起来，努力扩大各方共同利益的汇合点，积极树立双赢、多赢、共赢的新理念，摒弃赢者通吃的旧思维。</p>
+
+<h3 id="s73042533">4. 推动构建人类命运共同体 <span class="tag-must">必考</span></h3>
+<p>每个民族、每个国家的前途命运都紧紧联系在一起，应该风雨同舟，荣辱与共。是为解决世界之问、人类之问、时代之问而提出的中国方案，需要从伙伴关系、安全格局、经济发展、文明交流、生态建设等方面作出努力。</p>
+
+<h3 id="s50228958">5. 全人类共同价值 vs 西方"普世价值" <span class="tag-must">必考</span></h3>
+<table>
+<tr><th>维度</th><th>全人类共同价值</th><th>西方"普世价值"</th></tr>
+<tr><td>价值主体</td><td>世界人民</td><td>西方资产阶级</td></tr>
+<tr><td>利益取向</td><td>代表全人类的共同利益和共同愿景</td><td>代表西方资产阶级利益</td></tr>
+<tr><td>主要内容</td><td>和平、发展、公平、正义、民主、自由（文明平等论）</td><td>"民主""自由""平等""人权"（文明优劣论）</td></tr>
+<tr><td>本质特征</td><td>维护世界和平发展、公平正义、自由民主的共同价值遵循</td><td>推行霸权主义的工具、抢占道德高地的道具</td></tr>
+<tr><td>实现形式</td><td>求同存异、和而不同</td><td>唯我独尊、强加于人</td></tr>
+</table>
+<blockquote>易错：全人类共同价值是从世界各国、各民族价值观中提炼出来的，超越意识形态、社会制度和发展水平差异；西方"普世价值"是将西方资本主义核心价值观鼓吹为人类普遍遵循的价值观念。</blockquote>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十六章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s89902929">第十七章 全面从严治党</h2>
+
+<h3 id="s14617128">1. 全面从严治党是新时代党的建设的鲜明主题 <span class="tag-key">重点</span></h3>
+<p>从严治党是马克思主义政党的政治优势；全面从严治党是实现民族复兴的根本保证；是决定党兴衰成败的关键因素。</p>
+
+<h3 id="s53525717">2. 以党的政治建设统领党的建设各项工作 <span class="tag-key">重点</span></h3>
+<p>旗帜鲜明讲政治是我们党作为马克思主义政党的根本要求；保证全党服从中央，坚持党中央权威和集中统一领导，是党的政治建设的首要任务。</p>
+
+<h3 id="s41563949">3. 反腐败斗争取得压倒性胜利并全面巩固 <span class="tag-key">重点</span></h3>
+<p>全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设（5+2个建设），把制度建设贯穿其中。</p>
+
+<h3 id="s23282869">4. 党的自我革命——跳出历史周期率的第二个答案 <span class="tag-must">必考</span></h3>
+<p>勇于自我革命是我们党区别于其他政党的显著标志。中国共产党作为马克思主义政党，党的性质决定了我们党除了国家、民族、人民的利益，没有任何自己的特殊利益。</p>
+<p><strong>四个自我：</strong></p>
+<ul>
+<li><span class="kp">自我净化</span>：坚定理想信念宗旨，清除侵蚀党的健康肌体的病毒</li>
+<li><span class="kp">自我完善</span>：构建系统完备、科学规范、运行有效的制度体系</li>
+<li><span class="kp">自我革新</span>：坚决破除不合时宜的思想观念和体制机制弊端</li>
+<li><span class="kp">自我提高</span>：永不僵化、永不停滞，全面增强执政本领</li>
+</ul>
+<blockquote>易错：党的自我革命是跳出"历史周期率"的第二个答案（第一个答案是毛泽东提出的"让人民来监督政府"）。</blockquote>
+
+<div class="chapter-test-link no-print"><a href="习概章节测试_第十七章.html" target="_blank">&#x1F4DD; 本章测试 &rarr;</a></div>
+
+<hr>
+
+<h2 id="s38190237">附：2026毛中特教学基本问题</h2>
+<p>以下为毛中特课程的教学基本问题框架（作为习概学习的补充参考）：</p>
+
+<h3 id="s60251127">导论</h3>
+<ul>
+<li>马克思主义中国化时代化的提出、内涵、历史进程</li>
+<li>马克思主义中国化时代化理论成果及其关系</li>
+</ul>
+
+<h3 id="s12824173">第一~四章（毛泽东思想）</h3>
+<ul>
+<li>毛泽东思想形成和发展的历史过程</li>
+<li>毛泽东思想活的灵魂：实事求是、群众路线、独立自主</li>
+<li>党的建设理论</li>
+<li>新民主主义革命理论的形成依据、总路线、道路和基本经验</li>
+<li>新民主主义社会是过渡性的社会</li>
+<li>党在过渡时期的总路线及其依据（"一化三改"）</li>
+<li>社会主义改造道路和历史经验</li>
+<li>调动一切因素为社会主义事业服务</li>
+<li>正确认识和处理社会主义社会矛盾的思想</li>
+<li>走中国工业化道路的思想</li>
+</ul>
+
+<h3 id="s38507512">第五~八章（中国特色社会主义理论体系）</h3>
+<ul>
+<li>中国特色社会主义理论体系形成发展的社会历史条件和过程</li>
+<li>邓小平理论首要的基本理论问题和精髓（什么是社会主义、怎样建设社会主义；解放思想、实事求是）</li>
+<li>社会主义初级阶段理论和党的基本路线</li>
+<li>社会主义改革开放和社会主义市场经济理论</li>
+<li>"一国两制"与祖国统一</li>
+<li>"三个代表"重要思想的核心观点（始终代表中国先进生产力的发展要求、先进文化的前进方向、最广大人民的根本利益）</li>
+<li>发展是党执政兴国第一要务</li>
+<li>科学发展观的科学内涵（第一要义是发展，核心是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾）</li>
+</ul>
+
+
+
+</body>
+</html>
